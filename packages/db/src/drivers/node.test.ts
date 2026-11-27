@@ -21,4 +21,24 @@ describe('node:sqlite SqlDriver', () => {
     expect(rows).toEqual([{ amount: 12050 }]);
     await driver.close();
   });
+
+  it('F-PLAT-05.AC3 rolls back queued transaction calls before admitting an unrelated write', async () => {
+    const db = createNodeSqliteDriver();
+    try {
+      await db.executeScript('CREATE TABLE t (id INTEGER PRIMARY KEY) STRICT');
+      const failure = db.transaction(async (tx) => {
+        await Promise.all([
+          tx.execute('INSERT INTO t VALUES (1)'),
+          tx.execute('INSERT INTO t VALUES (1)'),
+          tx.execute('INSERT INTO t VALUES (2)'),
+        ]);
+      });
+      const unrelated = db.execute('INSERT INTO t VALUES (3)');
+      await expect(failure).rejects.toThrow(/unique/i);
+      await unrelated;
+      expect(await db.query('SELECT id FROM t')).toEqual([{ id: 3 }]);
+    } finally {
+      await db.close();
+    }
+  });
 });

@@ -9,10 +9,16 @@ export type SqlRow = Readonly<Record<string, SqlValue>>;
 export interface SqlExecutor {
   execute(sql: string, params?: readonly SqlValue[]): Promise<{ readonly changes: number }>;
   query<Row extends SqlRow = SqlRow>(sql: string, params?: readonly SqlValue[]): Promise<readonly Row[]>;
+  /** Execute trusted, unparameterized migration SQL on this connection. */
+  executeScript(sql: string): Promise<void>;
+}
+
+export interface SqlTransactionOptions {
+  readonly fullSync?: boolean;
 }
 
 export interface SqlDriver extends SqlExecutor {
-  /** Runs `work` in one exclusive transaction; any rejection rolls back everything (architecture.md § Command and query flow). */
-  transaction<T>(work: (tx: SqlExecutor) => Promise<T>): Promise<T>;
+  /** Use only the supplied executor inside `work`. Other driver calls wait until the transaction ends. */
+  transaction<T>(work: (tx: SqlExecutor) => Promise<T>, options?: SqlTransactionOptions): Promise<T>;
   close(): Promise<void>;
 }

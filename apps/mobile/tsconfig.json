@@ -17,6 +17,9 @@
       "path": "../../packages/core"
     },
     {
+      "path": "../../packages/db"
+    },
+    {
       "path": "../../packages/i18n"
     },
     {
@@ -24,6 +27,9 @@
     },
     {
       "path": "../../packages/money"
+    },
+    {
+      "path": "../../packages/testkit"
     },
     {
       "path": "../../packages/ui"

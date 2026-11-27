@@ -1,0 +1,8 @@
+11-27 22:53:39.263  9730  9772 I ReactNativeJS: 'PF_LEDGER_CONTRACT PASS', 'F-PLAT-05.AC1 and AC2 migration 0001, encrypted header and startup key checks'
+11-27 22:53:39.264  9730  9772 I ReactNativeJS: 'PF_LEDGER_CONTRACT PASS', 'SQLCipher 4.17.0 community, exact signed safe-integer boundaries and unsafe binding rejection'
+11-27 22:53:39.265  9730  9772 I ReactNativeJS: 'PF_LEDGER_CONTRACT PASS', 'F-PLAT-05.AC5 create, metadata, foreign keys and FTS5'
+11-27 22:53:39.266  9730  9772 I ReactNativeJS: 'PF_LEDGER_CONTRACT PASS', 'F-PLAT-05.AC5 edit, stale revision, materialized dates and search'
+11-27 22:53:39.267  9730  9772 I ReactNativeJS: 'PF_LEDGER_CONTRACT PASS', 'F-PLAT-05.AC5 concurrent refunds, soft delete, restore and revision snapshots'
+11-27 22:53:39.268  9730  9772 I ReactNativeJS: 'PF_LEDGER_CONTRACT PASS', 'F-PLAT-05.AC5 atomic two-book write'
+11-27 22:53:39.269  9730  9772 I ReactNativeJS: 'PF_LEDGER_CONTRACT PASS', 'F-PLAT-05.AC3 late cache failure and overflow roll back everything, search stays linked after VACUUM'
+11-27 22:53:39.270  9730  9772 I ReactNativeJS: 'PF_LEDGER_CONTRACT PASS', 'F-PLAT-05.AC4 newer schema remains readable with writes disabled'

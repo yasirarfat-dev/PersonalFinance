@@ -4,3 +4,4 @@
  * Owner feature: F-PLAT-06 (docs/features.md#f-plat-06). Imported only by tests and tools (dependency-cruiser).
  */
 export { createFixedClock, createSequentialIds } from './fakes';
+export { runLedgerRepositoryContract } from './ledger-repository-contract';

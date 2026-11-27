@@ -8,4 +8,12 @@ export type { KeyVault } from './key-vault';
 export type { Locale, LocaleInfo } from './locale';
 export type { Notifier } from './notifier';
 export type { JobConstraints, JobName, Scheduler } from './scheduler';
-export type { SqlDriver, SqlExecutor, SqlRow, SqlValue } from './sql-driver';
+export type { SqlDriver, SqlExecutor, SqlRow, SqlTransactionOptions, SqlValue } from './sql-driver';
+export type {
+  EntrySource,
+  EntryUpdate,
+  EntryWrite,
+  LedgerRepository,
+  NewEntry,
+  StoredEntry,
+} from './ledger-repository';

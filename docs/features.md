@@ -24,17 +24,17 @@
 
 ## Index
 
-State as of 2026-11-27. F-PLAT-01 has release smoke evidence on the API 37 emulator and phone. F-PLAT-02 passed its local CI checks
-and awaits hosted verification. F-PLAT-03 has a verified Hermes number matrix. F-PLAT-04 has verified ledger builders, invariants and
-calculators. F-PLAT-07 has started with shared components, contrast tests and the iOS-inspired shell.
+State as of 2026-11-27. F-PLAT-01 has release smoke evidence on the API 37 emulator and phone. F-PLAT-02 passed local and hosted
+CI checks. F-PLAT-03 has a verified Hermes number matrix. F-PLAT-04 has verified ledger builders, invariants and calculators.
+F-PLAT-05 has a shared Node and emulator storage contract. F-PLAT-07 has started with shared components, contrast tests and the iOS-inspired shell.
 
 | ID | Title | P | Milestone | Depends on | Impl | Verify | Evidence |
 |---|---|---|---|---|---|---|---|
 | F-PLAT-01 | Workspace & app scaffold | P0 | M0 | — | done | verified | [log](implementation_log/2026-11-26.md), [evidence](evidence/F-PLAT-01/2026-11-26/), [emulator rerun](evidence/F-PLAT-01/2026-11-27/) |
-| F-PLAT-02 | CI & quality automation | P0 | M0 | PLAT-01 | done | unverified | [log](implementation_log/2026-11-26.md#codex-continuation-for-m0-t2-and-the-ios-inspired-shell), [local evidence](evidence/F-PLAT-02/2026-11-26/) |
+| F-PLAT-02 | CI & quality automation | P0 | M0 | PLAT-01 | done | verified | [log](implementation_log/2026-11-27.md), [local evidence](evidence/F-PLAT-02/2026-11-26/), [hosted evidence](evidence/F-PLAT-02/2026-11-27/) |
 | F-PLAT-03 | Money package | P0 | M0 | PLAT-01 | done | verified | [log](implementation_log/2026-11-26.md#codex-continuation-for-m0-t3-and-physical-device-checks), [evidence](evidence/F-PLAT-03/2026-11-26/) |
 | F-PLAT-04 | Ledger domain core | P0 | M0 | PLAT-03 | done | verified | [log](implementation_log/2026-11-27.md), [evidence](evidence/F-PLAT-04/2026-11-27/) |
-| F-PLAT-05 | Encrypted DB, repositories & migrations | P0 | M0 | PLAT-04, R-01 | todo | unverified | — |
+| F-PLAT-05 | Encrypted DB, repositories & migrations | P0 | M0 | PLAT-04, R-01 | done | verified | [log](implementation_log/2026-11-27.md#sqlcipher-and-atomic-storage), [Node and emulator evidence](evidence/F-PLAT-05/2026-11-27/) |
 | F-PLAT-06 | Testkit: fixtures, golden examples, perf harness | P0 | M0 | PLAT-04, PLAT-05 | todo | unverified | — |
 | F-PLAT-09 | pf-native module | P0 | M0 | PLAT-01, R-03, R-05, R-06, R-08 | todo | unverified | — |
 | F-PLAT-07 | Design-system foundation | P0 | M1 | PLAT-01 | doing | unverified | — |

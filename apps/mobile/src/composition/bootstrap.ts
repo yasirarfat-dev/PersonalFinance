@@ -11,8 +11,8 @@ export interface AppServices {
 
 /**
  * The startup sequence, kept within the G-PERF-01 budget (architecture.md § Performance design).
- * F-PLAT-05/F-SEC-03 add here, in order: unwrap the DEK (KeyVault) → open the SQLCipher DB and assert `cipher_version`
- * → run pending migrations (snapshot first) → build repositories and use cases. F-PLAT-10 adds the lock gate.
+ * F-SEC-03 will obtain the DEK from KeyVault and hand it to openLedgerStorage. F-BAK-07 supplies the snapshot callback.
+ * F-PLAT-10 adds the lock gate.
  */
 export async function bootstrap(): Promise<AppServices> {
   const language = resolveLanguage(getPreferredLanguageTags());

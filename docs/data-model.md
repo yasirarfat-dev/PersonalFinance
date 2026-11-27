@@ -11,6 +11,7 @@
   - The key is applied with `PRAGMA key` immediately after opening.
   - `PRAGMA key` **silently does nothing on a non-SQLCipher build**, so startup asserts that `PRAGMA cipher_version` is non-empty. If it is empty, the app
     refuses to continue (gate G-PRIV-02).
+  - The storage startup checks the on-disk header before exposing a repository. A database with a newer schema stays readable with writes disabled.
 - Pragmas on every open: `foreign_keys=ON`, `journal_mode=WAL`, `synchronous=NORMAL` (FULL during migrations and restore swaps),
   `busy_timeout=5000`, `temp_store=MEMORY`.
 - **One database file per installation** (`ledger.db`), holding all books. Attachments (M5) are separate encrypted files.
@@ -51,7 +52,7 @@ unless noted.
 `system_key` NULL (stable key for system accounts, e.g. `trading:USD`, `unrecorded_expense`) · `sort_order` · `archived_at` NULL
 - `UNIQUE (book_id, system_key)`; trading accounts are created lazily per currency.
 
-**`entries`**: `id` PK · `book_id` FK · `date` · `time` NULL · `kind`
+**`entries`**: `id` UNIQUE (logical key) · `fts_id` INTEGER PK (persistent FTS5 row key) · `book_id` FK · `date` · `time` NULL · `kind`
 (`expense`|`income`|`transfer`|`split`|`refund`|`adjustment`|`opening`|`exchange`|`book_link`|`investment`) · `payee_id` NULL ·
 `note` NULL · `refund_of` FK→entries NULL · `link_group_id` NULL · `schedule_id`† NULL (M2) · `is_one_off` · `source`
 (`manual`|`template`|`schedule`|`import`|`sms_text`|`restore`) · `import_batch_id`† NULL · `revision` INTEGER · `deleted_at` NULL ·
@@ -64,7 +65,7 @@ unless noted.
 `reconciliation_id`† NULL (M2)
 - `CHECK (amount <> 0)`.
 
-**`entry_revisions`**: `id` PK · `entry_id` · `revision` · `change` (`create`|`update`|`delete`|`restore`|`reconciled_edit`) ·
+**`entry_revisions`**: `id` UNIQUE (logical key) · `sequence` INTEGER PK (local audit order) · `entry_id` · `revision` · `change` (`create`|`update`|`delete`|`restore`|`reconciled_edit`) ·
 `snapshot` (JSON of the entry and its postings *before* the change; NULL for `create`) · `changed_at`. Append-only.
 
 **`payees`**: `id` · `book_id` · `name` · `default_account_id` NULL · `default_category_id` NULL · `archived_at`
@@ -134,7 +135,8 @@ CREATE INDEX ix_rates_pair_date         ON rates(base, quote, date DESC);
 CREATE VIRTUAL TABLE entries_fts USING fts5(note, payee_name, memo, content='', tokenize='unicode61 remove_diacritics 2');
 ```
 
-Search uses FTS5. Bengali and Devanagari tokenization with `unicode61` is checked in R-04, which falls back to prefix `LIKE` on a normalized column.
+Search uses FTS5. `entries_fts.rowid` maps to the explicit `entries.fts_id`, which survives `VACUUM` and physical snapshots.
+Bengali and Devanagari tokenization with `unicode61` is checked in R-04, which falls back to prefix `LIKE` on a normalized column.
 FTS5 availability in the SQLCipher build is checked in R-01.
 
 ## Caches (derived, verifiable, disposable)
@@ -145,6 +147,8 @@ FTS5 availability in the SQLCipher build is checked in R-01.
 | `monthly_totals` | `(book_id, account_id, currency, yyyymm) → sum, count` | Same transaction as entry writes (old month −, new month +) | Same health check; powers reports and budgets without scanning 100k postings |
 
 Caches are **never** exported or used as a source of truth. Restore and migration rebuild them.
+`balance_cache.as_of_revision` records the latest contributing local revision row. Monthly `count` counts live postings. Cache changes are
+summed exactly before binding to SQLite. A balance or monthly total outside the JS safe-integer range rejects the entire write.
 
 ## Revisions and deletion
 
@@ -170,8 +174,10 @@ export and backup still available.
 
 - `packages/db/migrations/NNNN_description.sql`: **forward-only**, numbered, never edited after release (an edit is caught by its
   **SHA-256 checksum** stored in `schema_migrations(version, name, checksum, applied_at)`).
+- Run `node tools/scripts/generate-migrations.mjs` after adding a SQL migration. The generated TypeScript bundles the exact SQL for Metro and Node.
 - **Before migrating**, the app writes an encrypted local snapshot (`pre-migration-v{from}.db`, `backup_events` kind
-  `pre_migration_snapshot`). The snapshot is kept until 7 days after the next successful launch, and never fewer than 1.
+  `pre_migration_snapshot`). The runner calls a snapshot callback under its writer lock while the old committed state is readable from a separate
+  connection. A fresh, empty database skips this step. The snapshot is kept until 7 days after the next successful launch, and never fewer than 1.
 - All pending migrations run in **one transaction** with `synchronous=FULL`, followed by the health check. On failure they roll back,
   the app keeps running on the old schema read-only where possible, and a recovery screen offers export or restore of the snapshot.
 - **Downgrade protection:** if `user_version` > the highest version the app knows, the app opens read-only and asks the user to update. It

@@ -1,3 +1,5 @@
+import { migrations } from './generated';
+
 /**
  * A forward-only migration (data-model.md § Migrations, D-021). The runner (F-PLAT-05.AC4) applies pending migrations in one
  * transaction, verifies checksums of applied ones, takes a pre-migration snapshot (F-BAK-07) and refuses to open a newer schema (G-MIG-03).
@@ -9,5 +11,5 @@ export interface Migration {
   readonly sql: string;
 }
 
-/** Registered migrations in order. `0001` (the M0/M1 tables from data-model.md) is added by F-PLAT-05. */
-export const MIGRATIONS: readonly Migration[] = [];
+/** Registered migrations in order, bundled for both Metro and Node. */
+export const MIGRATIONS: readonly Migration[] = migrations;

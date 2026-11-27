@@ -14,6 +14,7 @@
   },
   "dependencies": {
     "@pf/core": "workspace:*",
+    "@pf/db": "workspace:*",
     "@pf/i18n": "workspace:*",
     "@pf/ledger": "workspace:*",
     "@pf/money": "workspace:*",
@@ -52,6 +53,7 @@
   },
   "devDependencies": {
     "@jest/globals": "30.5.2",
+    "@pf/testkit": "workspace:*",
     "@react-native/jest-preset": "0.88.1",
     "@testing-library/react-native": "14.1.0",
     "@types/jest": "30.0.0",

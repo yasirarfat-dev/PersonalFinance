@@ -112,7 +112,7 @@ module.exports = {
       from: { path: '^(?:apps|packages|modules|tools)/([^/]+)/' },
       to: {
         path: '^packages/[^/]+/src/',
-        pathNot: ['^packages/[^/]+/src/index\\.ts$', '^packages/db/src/drivers/node\\.ts$', '^packages/$1/'],
+        pathNot: ['^packages/[^/]+/src/index\\.ts$', '^packages/db/src/drivers/(node|expo)\\.ts$', '^packages/$1/'],
       },
     },
     {

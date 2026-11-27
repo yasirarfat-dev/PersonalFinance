@@ -1,0 +1,11 @@
+
+> personal-finance@0.0.0 trace /home/biobot/projects/reactnative/PersonalFinance
+> node tools/scripts/trace.mjs F-PLAT-05
+
+packages/db/src/drivers/node.test.ts:25  it('F-PLAT-05.AC3 rolls back queued transaction calls before admitting an unrelated write', async () => {
+packages/db/src/migrations/runner.test.ts:33  describe('F-PLAT-05.AC1 migration 0001', () => {
+packages/db/src/migrations/runner.test.ts:71  describe('F-PLAT-05.AC4 migration history and safety', () => {
+packages/testkit/src/ledger-crash-fixture.test.ts:13  it('F-PLAT-05.AC3 rolls everything back when the Node writer process is killed', async () => {
+packages/testkit/src/ledger-repository-contract.test.ts:9  describe('F-PLAT-05.AC3 and F-PLAT-05.AC5 shared ledger repository contract', () => {
+
+5 test(s) reference F-PLAT-05.

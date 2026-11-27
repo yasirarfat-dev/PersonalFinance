@@ -1,0 +1,20 @@
+Running on emulator-5554
+ > Flow smoke-tab-shell
+Launch app "${APP_ID}"... COMPLETED
+Assert that "What you have" is visible... COMPLETED
+Assert that "Home" is visible... COMPLETED
+Take screenshot 01-home... COMPLETED
+Tap on "Activity"... COMPLETED
+Assert that "No transactions yet" is visible... COMPLETED
+Take screenshot 02-activity... COMPLETED
+Tap on "Plan"... COMPLETED
+Assert that "Plan the month, calmly" is visible... COMPLETED
+Take screenshot 03-plan... COMPLETED
+Tap on "More"... COMPLETED
+Assert that "Backup and recovery" is visible... COMPLETED
+Take screenshot 04-more... COMPLETED
+Tap on "Add"... COMPLETED
+Assert that "New transaction" is visible... COMPLETED
+Take screenshot 05-capture... COMPLETED
+Tap on "Close"... COMPLETED
+Assert that "Backup and recovery" is visible... COMPLETED

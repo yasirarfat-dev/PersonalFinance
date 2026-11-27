@@ -55,6 +55,7 @@
 ### D-009 · SQLite with SQLCipher via expo-sqlite (op-sqlite as fallback)
 - **Decision:** expo-sqlite with `useSQLCipher: true`. Switch to op-sqlite only if R-01 fails its performance or feature criteria (requires a new D-entry).
 - **Consequences:** a startup `cipher_version` assertion (because `PRAGMA key` silently no-ops without SQLCipher). `node:sqlite` is used in tests.
+- **Validation:** R-01 confirmed SQLCipher, WAL, FTS5 and snapshot export on the Android emulator. [Evidence](evidence/F-PLAT-05/2026-11-27/)
 
 ### D-010 · Key hierarchy: a random DEK wrapped by a non-auth-bound Keystore key and by a generated Recovery Key
 - **Context:** auth-bound Keystore keys are invalidated by lock-screen or biometric changes, and Keystore keys don't move to new devices.

@@ -1,0 +1,2 @@
+BUILD SUCCESSFUL in 6m 50s
+686 actionable tasks: 413 executed, 245 from cache, 28 up-to-date

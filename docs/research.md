@@ -45,7 +45,11 @@ V = stated on the page · I = inference (confirm by spike)
 Status: `open` → `in-progress` → `answered` (findings + date) | `superseded`.
 
 <a id="r-01"></a>
-### R-01 · SQLCipher via expo-sqlite on device — open (M0-T5)
+### R-01 · SQLCipher via expo-sqlite on device — answered 2026-11-27 (M0-T5)
+- **Finding:** retain expo-sqlite. SQLCipher 4.17.0 produced an encrypted header, rejected the wrong key, enabled WAL and ran FTS5 on
+  the Android API 37 emulator. `sqlcipher_export` returned an intact plaintext snapshot with its own default `user_version` of zero.
+  The [probe timings and fixture](evidence/F-PLAT-05/2026-11-27/) establish an emulator baseline for the storage layer. Release performance
+  on the reference profile and concurrent backup snapshot behavior remain separate gates.
 - **Question:** does expo-sqlite with `useSQLCipher` give a working encrypted DB with FTS5, WAL and acceptable speed? Can it export a plaintext snapshot (`sqlcipher_export`)?
 - **Method:** dev build; open with a key; check `cipher_version`, the file header, `PRAGMA compile_options` (FTS5); load `heavy-10y`; time inserts, the
   Activity page query, the 12-month report and the snapshot export.
@@ -110,7 +114,10 @@ Status: `open` → `in-progress` → `answered` (findings + date) | `superseded`
 - **Question:** the config-plugin approach for an App Widget and a TileService in pf-native, how the lock gate interacts with launching, and showing no amounts by default.
 
 <a id="r-11"></a>
-### R-11 · 64-bit integers through expo-sqlite — open (M0-T10)
+### R-11 · 64-bit integers through expo-sqlite — in progress (M0-T10)
+- **Initial result:** Expo bound and returned both safe-integer boundaries exactly on the API 37 emulator during the
+  [R-01 probe](evidence/F-PLAT-05/2026-11-27/). The adapter rejects unsafe integer parameters. The reference profile and out-of-range
+  reads remain open.
 - **Question:** are INTEGER columns returned as JS numbers without precision loss up to `MAX_SAFE_INTEGER`? Is BigInt binding supported? Behaviour beyond the safe range?
 - **Pass:** a round-trip of boundary values is exact; out-of-range writes are rejected by `packages/money` before reaching SQL (I6).
 
