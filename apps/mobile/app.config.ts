@@ -9,6 +9,7 @@ import { version } from './package.json';
 
 // D-025: permanent once published. Debug builds get the `.debug` suffix via ./plugins/with-debug-app-id-suffix.
 const APPLICATION_ID = 'app.personal.finance';
+const isPerf = process.env['PF_PERF'] === '1';
 
 // Changesets versions the app package. Reserve three decimal places each for the minor and patch numbers.
 const [major, minor, patch] = version.split('.').map(Number);
@@ -32,17 +33,17 @@ const SPLASH_BACKGROUND = '#0D0D0F';
 
 export default ({ config }: ConfigContext): ExpoConfig => ({
   ...config,
-  name: 'PersonalFinance', // working display name (A-02, Q-01)
+  name: isPerf ? 'PersonalFinance Perf' : 'PersonalFinance', // working display name (A-02, Q-01)
   slug: 'personal-finance',
   version,
-  scheme: 'personalfinance',
+  scheme: isPerf ? 'personalfinance-perf' : 'personalfinance',
   orientation: 'portrait',
   icon: './assets/icon.png',
   userInterfaceStyle: 'automatic',
   platforms: ['android'],
   backgroundColor: SPLASH_BACKGROUND,
   android: {
-    package: APPLICATION_ID,
+    package: isPerf ? `${APPLICATION_ID}.perf` : APPLICATION_ID,
     versionCode,
     adaptiveIcon: {
       backgroundColor: SPLASH_BACKGROUND,
@@ -97,5 +98,6 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
     './plugins/with-release-no-internet',
     './plugins/with-debug-app-id-suffix',
     './plugins/with-android-abi-splits',
+    ...(isPerf ? ['./plugins/with-android-perf-entry'] : []),
   ],
 });

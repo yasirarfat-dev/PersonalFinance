@@ -20,3 +20,4 @@ export { parseMoney, type Money, type NumberInputSymbols, type ParseAmountError 
 export type { MoneyResult } from './money-result';
 export { convertMoney, invertRate, parseRate, type Rate } from './rate';
 export { formatMoney, numberInputSymbols, type MoneyFormatOptions, type NumberLocale } from './number-format';
+export { wholeRunwayDays, wholeUnitsPerDay } from './forecast-ratios';

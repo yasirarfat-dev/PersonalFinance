@@ -1,0 +1,9 @@
+{
+  "currency": "BDT",
+  "today": "2026-11-18",
+  "spendable": 8500000,
+  "windows": [
+    { "days": 30, "outflow": 4200000, "runwayDays": 60, "runwayWeeks": 8, "throughDate": "2027-01-17" },
+    { "days": 90, "outflow": 10350000, "runwayDays": 73, "runwayWeeks": 10, "throughDate": "2027-01-30" }
+  ]
+}

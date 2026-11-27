@@ -9,3 +9,4 @@
 export { createChangeBus } from './change-bus';
 export type { ChangeBus, ChangeListener, ChangeSet } from './change-bus';
 export type * from './ports';
+export { calculateSafeToSpend, estimateRunway } from './forecast';

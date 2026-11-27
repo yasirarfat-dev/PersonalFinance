@@ -33,7 +33,7 @@ const fixture = (name: string): unknown =>
   JSON.parse(readFileSync(new URL(`../../testkit/golden/${name}.json`, import.meta.url), 'utf8'));
 
 describe('exchange rates and half-even conversion', () => {
-  it('F-PLAT-03.AC2 reproduces every row of financial-rules Example 7', () => {
+  it('F-PLAT-03.AC2 F-PLAT-06.AC2 reproduces every row of financial-rules Example 7', () => {
     const { amounts, conversions } = fixture('ex7') as Example7;
     const money = amounts.map(({ input, source, stored }) => {
       const parsed = checked(parseMoney(input, isoCurrency(source)!));
@@ -51,7 +51,7 @@ describe('exchange rates and half-even conversion', () => {
     }
   });
 
-  it('F-PLAT-03.AC2 reproduces Example 8 by summing already-rounded parts', () => {
+  it('F-PLAT-03.AC2 F-PLAT-06.AC2 reproduces Example 8 by summing already-rounded parts', () => {
     const { source, target, rate, parts, convertedParts, total, reconvertedTotal } = fixture('ex8') as Example8;
     const base = isoCurrency(source)!;
     const quote = isoCurrency(target)!;

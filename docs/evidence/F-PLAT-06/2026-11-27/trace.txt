@@ -1,0 +1,20 @@
+
+> personal-finance@0.0.0 trace /home/biobot/projects/reactnative/PersonalFinance
+> node tools/scripts/trace.mjs F-PLAT-06
+
+packages/core/src/forecast-golden.test.ts:15  it('F-PLAT-06.AC2 Example 10 derives a 13-day budget before payday and floors the per-day display', () => {
+packages/core/src/forecast-golden.test.ts:48  it('F-PLAT-06.AC2 Example 11 reproduces both runway endpoints from the two spending windows', () => {
+packages/ledger/src/ledger-golden.test.ts:156  it('F-PLAT-04.AC3 F-PLAT-06.AC2 Example 1 records only the cash-out fee as spending', () => {
+packages/ledger/src/ledger-golden.test.ts:175  it('F-PLAT-04.AC3 F-PLAT-06.AC2 Example 2 attributes a partial refund to either period', () => {
+packages/ledger/src/ledger-golden.test.ts:203  it('F-PLAT-04.AC3 F-PLAT-06.AC2 Example 3 spends at card purchase and pays the liability later', () => {
+packages/ledger/src/ledger-golden.test.ts:224  it('F-PLAT-04.AC3 F-PLAT-06.AC2 Example 4 keeps contributions and draws within their respective books', () => {
+packages/ledger/src/ledger-golden.test.ts:279  it('F-PLAT-04.AC3 F-PLAT-06.AC2 Example 5 balances each traded currency and isolates the fee from revaluation', () => {
+packages/ledger/src/ledger-golden.test.ts:305  it('F-PLAT-04.AC3 F-PLAT-06.AC2 Example 6 attributes split lines to their categories', () => {
+packages/ledger/src/ledger-golden.test.ts:324  it('F-PLAT-04.AC3 F-PLAT-06.AC2 Example 9 reconciles counted cash and shows an adjustment line', () => {
+packages/money/src/rate.test.ts:36  it('F-PLAT-03.AC2 F-PLAT-06.AC2 reproduces every row of financial-rules Example 7', () => {
+packages/money/src/rate.test.ts:54  it('F-PLAT-03.AC2 F-PLAT-06.AC2 reproduces Example 8 by summing already-rounded parts', () => {
+packages/testkit/src/ledger-fixture.test.ts:11  it('F-PLAT-06.AC1 generates a repeatable heavy-10y timeline with the promised ledger shape', () => {
+packages/testkit/src/ledger-fixture.test.ts:59  it('F-PLAT-06.AC1 accepts different seeds, sizes and year counts', () => {
+packages/testkit/src/ledger-fixture.test.ts:70  it('F-PLAT-06.AC1 persists a fixture with balanced postings, search, revisions and recomputable caches', async () => {
+
+14 test(s) reference F-PLAT-06.

@@ -1,5 +1,6 @@
 import { CryptoDigestAlgorithm, digestStringAsync, getRandomBytes } from 'expo-crypto';
 
+import type { SqlRow, SqlValue } from '@pf/core';
 import { createLedgerRepository, migrateDatabase, type MigrationOptions } from '@pf/db';
 import { openEncryptedSqliteDriver } from '@pf/db/expo';
 import { uuidV7 } from '@pf/ledger';
@@ -16,6 +17,7 @@ export async function openLedgerStorage(key: Uint8Array, snapshot: MigrationOpti
     });
     return {
       close: () => driver.close(),
+      query: <Row extends SqlRow>(sql: string, params?: readonly SqlValue[]) => driver.query<Row>(sql, params),
       migration,
       ledger:
         migration.status === 'ready'

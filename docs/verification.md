@@ -31,6 +31,9 @@
 | `heavy-10y` | `heavy-10y` | **100,000 entries over 10 years**, 12 accounts, 45 categories, 3 currencies, refunds, splits, transfers, card cycles | G-PERF, G-FIN-03 |
 | `formats/v<N>` | — | A real backup from each released format/schema version | G-MIG-02 |
 
+Run `node packages/testkit/scripts/build-heavy-fixture.mjs /path/to/new.db` to build the synthetic `heavy-10y` SQLite fixture on Node.
+The generator uses deterministic IDs, amounts and dates, and the normal ledger writer populates revisions, search and caches.
+
 <a id="reference-profile"></a>
 ## Reference device profile (D-004)
 
@@ -64,6 +67,14 @@ A gate passes only with evidence (see § Evidence). IDs are permanent.
 | G-PERF-04 | 12-month category report; full-text search over all entries | ≤ **1 s**; ≤ **500 ms** |
 | G-PERF-05 | Full backup (snapshot → age → write → read-back) to a local SAF folder; restore to the swap point | ≤ **60 s**; ≤ **90 s** |
 | G-PERF-06 | Release APK size per ABI; memory while scrolling | ≤ **35 MB**; PSS ≤ **250 MB** |
+
+Run `tools/scripts/perf.sh <adb-serial>` to generate the fixture, assemble and install the offline perf APK, provision the encrypted
+database, and record ten separate process starts. Pass an existing perf APK as the second argument to repeat the device workload.
+Set `PF_RELEASE_APK` to a separately built release APK of the same ABI to include the release size. Re-run `pnpm mobile prebuild` to
+regenerate the normal Android project after a perf build.
+
+The foundation harness records SQLCipher startup and balance reads, atomic expense writes, indexed pages, a 12-month cached category
+report and ranked FTS. Interactive Home, save confirmation, scrolling and recovery measurements require the features that own those flows.
 
 ### G-A11Y: accessibility
 | ID | Check | Threshold |

@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # G-PRIV-01 / F-PLAT-02.AC2: compare the release manifest with the exact permission allowlist.
-# Usage: tools/scripts/release-permissions.sh [path/to/app-release.apk]
+# Usage: tools/scripts/release-permissions.sh [path/to/app-release.apk] [--perf]
 set -euo pipefail
 export LC_ALL=C
 here="$(cd "$(dirname "$0")" && pwd)"
@@ -13,6 +13,15 @@ fi
 
 actual="$("$aapt2" dump permissions "$apk" | sed -En "s/^uses-permission(-sdk-[[:alnum:]]+)?: name='([^']*)'.*/\2/p" | sort -u)"
 allowed="$(grep -v '^\s*#' "$here/permissions.allow" | sed '/^\s*$/d' | sort -u)"
+
+if [[ "${2:-}" == "--perf" ]]; then
+  # AndroidX defines this signature permission from the installed application ID.
+  if [[ "$("$aapt2" dump packagename "$apk")" != app.personal.finance.perf ]]; then
+    echo 'FAIL: expected application ID app.personal.finance.perf.' >&2
+    exit 1
+  fi
+  allowed=${allowed/app.personal.finance.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION/app.personal.finance.perf.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION}
+fi
 
 echo "Release permissions in $(basename "$apk"):"
 printf '  %s\n' "${actual//$'\n'/$'\n  '}"

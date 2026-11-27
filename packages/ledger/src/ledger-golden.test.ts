@@ -153,7 +153,7 @@ const net = (entries: readonly Entry[], ...accounts: BalanceAccount[]) =>
   );
 
 describe('ledger worked examples', () => {
-  it('F-PLAT-04.AC3 Example 1 records only the cash-out fee as spending', () => {
+  it('F-PLAT-04.AC3 F-PLAT-06.AC2 Example 1 records only the cash-out fee as spending', () => {
     const entries = [
       checked(
         buildTransfer(draft(1), {
@@ -172,7 +172,7 @@ describe('ledger worked examples', () => {
     expect(net(entries, wallet, cash)).toEqual([{ currency: ex1.currency, amount: ex1.netWorthChange }]);
   });
 
-  it('F-PLAT-04.AC3 Example 2 attributes a partial refund to either period', () => {
+  it('F-PLAT-04.AC3 F-PLAT-06.AC2 Example 2 attributes a partial refund to either period', () => {
     const purchase = checked(
       buildExpense(draft(1, ex2.purchaseDate), bank, { category: clothing, amount: amount(ex2.purchase) }),
     );
@@ -200,7 +200,7 @@ describe('ledger worked examples', () => {
     expect(balance(entries, bank)).toBe(ex2.bankBalance);
   });
 
-  it('F-PLAT-04.AC3 Example 3 spends at card purchase and pays the liability later', () => {
+  it('F-PLAT-04.AC3 F-PLAT-06.AC2 Example 3 spends at card purchase and pays the liability later', () => {
     const purchase = checked(
       buildExpense(draft(1, ex3.purchaseDate), card, { category: dining, amount: amount(ex3.purchase) }),
     );
@@ -221,7 +221,7 @@ describe('ledger worked examples', () => {
     expect(net(entries, card, bank)[0]?.amount).toBe(ex3.netWorthAfterRepayment);
   });
 
-  it('F-PLAT-04.AC3 Example 4 keeps contributions and draws within their respective books', () => {
+  it('F-PLAT-04.AC3 F-PLAT-06.AC2 Example 4 keeps contributions and draws within their respective books', () => {
     const pair = {
       personal: { draft: draft(1), account: bank },
       business: { draft: draft(2, undefined, business), account: businessBank },
@@ -276,7 +276,7 @@ describe('ledger worked examples', () => {
     expect(balance([...contribution, ...returned], stake)).toBe(ex4.stakeAfterReturn);
   });
 
-  it('F-PLAT-04.AC3 Example 5 balances each traded currency and isolates the fee from revaluation', () => {
+  it('F-PLAT-04.AC3 F-PLAT-06.AC2 Example 5 balances each traded currency and isolates the fee from revaluation', () => {
     const exchange = checked(
       buildTransfer(draft(1), {
         from: dollarBank,
@@ -302,7 +302,7 @@ describe('ledger worked examples', () => {
     expect(checked(sumMinorUnits([newValue, negateMinorUnits(oldValue)]))).toBe(ex5.revaluation);
   });
 
-  it('F-PLAT-04.AC3 Example 6 attributes split lines to their categories', () => {
+  it('F-PLAT-04.AC3 F-PLAT-06.AC2 Example 6 attributes split lines to their categories', () => {
     const entry = checked(
       buildSplit(draft(1), cash, amount(ex6.paid), [
         { category: groceries, amount: amount(ex6.groceries), memo: 'Produce' },
@@ -321,7 +321,7 @@ describe('ledger worked examples', () => {
     expect(checked(currencyTotals(spending))).toEqual([{ currency: bdt.code, amount: ex6.paid }]);
   });
 
-  it('F-PLAT-04.AC3 Example 9 reconciles counted cash and shows an adjustment line', () => {
+  it('F-PLAT-04.AC3 F-PLAT-06.AC2 Example 9 reconciles counted cash and shows an adjustment line', () => {
     const initial = checked(buildOpeningBalance(draft(1), cash, opening, amount(ex9.recordedCash)));
     const adjustment = checked(
       buildAdjustment(draft(2), {

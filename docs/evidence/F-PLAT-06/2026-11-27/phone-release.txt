@@ -1,0 +1,32 @@
+Android Bundled 8251ms node_modules/expo-router/entry.js (3977 modules)
+BUILD SUCCESSFUL in 4m 57s
+Samsung Galaxy A07, Android API 37
+APK package: app.personal.finance
+ABI: arm64-v8a
+APK bytes: 40443441
+011191d8f686ad110139d045e3cdfe71afee2678c9ef6a890ce4890e8a9dfba5  apps/mobile/android/app/build/outputs/apk/release/app-release.apk
+Release permissions in app-release.apk:
+  android.permission.USE_BIOMETRIC
+  android.permission.USE_FINGERPRINT
+  android.permission.VIBRATE
+  app.personal.finance.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION
+PASS: no INTERNET; permissions match the allowlist.
+PASS: standard release bundle and assets
+Before update:
+    versionCode=1000 minSdk=24 targetSdk=36
+    versionName=0.1.0
+    lastUpdateTime=2026-11-26 22:39:24
+Performing Streamed Install
+Success
+After update:
+    versionCode=1000 minSdk=24 targetSdk=36
+    versionName=0.1.0
+    lastUpdateTime=2026-11-27 23:44:45
+Starting: Intent { cmp=app.personal.finance/.MainActivity }
+Status: ok
+LaunchState: COLD
+Activity: app.personal.finance/.MainActivity
+TotalTime: 1530
+WaitTime: 1534
+Complete
+    Foreground activity: app.personal.finance/.MainActivity

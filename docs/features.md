@@ -35,7 +35,7 @@ F-PLAT-05 has a shared Node and emulator storage contract. F-PLAT-07 has started
 | F-PLAT-03 | Money package | P0 | M0 | PLAT-01 | done | verified | [log](implementation_log/2026-11-26.md#codex-continuation-for-m0-t3-and-physical-device-checks), [evidence](evidence/F-PLAT-03/2026-11-26/) |
 | F-PLAT-04 | Ledger domain core | P0 | M0 | PLAT-03 | done | verified | [log](implementation_log/2026-11-27.md), [evidence](evidence/F-PLAT-04/2026-11-27/) |
 | F-PLAT-05 | Encrypted DB, repositories & migrations | P0 | M0 | PLAT-04, R-01 | done | verified | [log](implementation_log/2026-11-27.md#sqlcipher-and-atomic-storage), [Node and emulator evidence](evidence/F-PLAT-05/2026-11-27/) |
-| F-PLAT-06 | Testkit: fixtures, golden examples, perf harness | P0 | M0 | PLAT-04, PLAT-05 | todo | unverified | — |
+| F-PLAT-06 | Testkit: fixtures, golden examples, perf harness | P0 | M0 | PLAT-04, PLAT-05 | done | verified | [Fixture, suite and emulator](evidence/F-PLAT-06/2026-11-27/) |
 | F-PLAT-09 | pf-native module | P0 | M0 | PLAT-01, R-03, R-05, R-06, R-08 | todo | unverified | — |
 | F-PLAT-07 | Design-system foundation | P0 | M1 | PLAT-01 | doing | unverified | — |
 | F-PLAT-08 | Diagnostics log & ledger health check | P0 | M1 | PLAT-05 | todo | unverified | — |

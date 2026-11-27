@@ -5,3 +5,4 @@
  */
 export { createFixedClock, createSequentialIds } from './fakes';
 export { runLedgerRepositoryContract } from './ledger-repository-contract';
+export { createLedgerFixture, heavy10y } from './ledger-fixture';

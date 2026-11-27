@@ -189,6 +189,14 @@
 - **Consequences** The existing security policy's private reporting link is enabled. The first push triggers hosted CI. [Reporting policy](../SECURITY.md)
 - **Status** Accepted.
 
+### D-035 · Isolate the Android performance build (2026-11-27)
+
+- **Context** The benchmark seeds and resets a disposable 100,000-entry database on the connected Android device.
+- **Decision** Use the release toolchain and manifest policy with a separate `app.personal.finance.perf` application ID and a generated entry
+  point and fixture. The harness resets only the perf package before each trial.
+- **Consequences** The two packages can be installed together. The benchmark entry and database are generated only for perf builds.
+- **Status** Accepted.
+
 ## Assumptions (confirm or replace)
 
 | ID | Assumption | Impact if wrong |

@@ -170,7 +170,8 @@ outflow_avg(n) = Σ spending over the last n days (excluding adjustments and ent
 runway_days    = spendable / outflow_avg(n)   for n = 30 and n = 90   → shown as a range (min..max)
 ```
 
-Recurring bills are already part of the historical average, so they are **not** subtracted again (no double count).
+Recurring bills are already part of the historical average, so they are **not** subtracted again (no double count). A window with
+zero or negative net outflow has no finite runway estimate.
 
 ## Worked examples
 

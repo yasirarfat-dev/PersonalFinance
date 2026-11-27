@@ -1,0 +1,176 @@
+Device emulator-5554, API 37, x86_64
+Physical size: 1080x2400
+MemTotal:        4005312 kB
+6
+heavy-10y: 100000 entries persisted in 47220 ms
+Android Bundled 18435ms apps/mobile/android/index.perf.js (4063 modules)
+BUILD SUCCESSFUL in 7m 15s
+Release permissions in app-release.apk:
+  android.permission.USE_BIOMETRIC
+  android.permission.USE_FINGERPRINT
+  android.permission.VIBRATE
+  app.personal.finance.perf.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION
+PASS: no INTERNET; permissions match the allowlist.
+Performing Streamed Install
+Success
+Fixture ready: 100,000 entries in an encrypted SQLite database
+Completed cold process run 1/10
+Completed cold process run 2/10
+Completed cold process run 3/10
+Completed cold process run 4/10
+Completed cold process run 5/10
+Completed cold process run 6/10
+Completed cold process run 7/10
+Completed cold process run 8/10
+Completed cold process run 9/10
+Completed cold process run 10/10
+
+Gate	Storage workload	Samples	p50 ms	p90 ms	Max ms
+G-PERF-01	SQLCipher open, migration check and Home balance read	10	304.72	449.03	451.09
+G-PERF-02	Expense build and atomic commit	30	84.14	114.64	146.90
+G-PERF-03	Indexed Activity page, 50 recent entries	30	5.88	11.45	13.79
+G-PERF-04	Cached 12-month category report	30	24.12	30.66	41.73
+G-PERF-04	Ranked full-text search, first 50 results	30	147.53	230.47	263.73
+
+G-PERF-01 interactive Home and G-PERF-02 UI confirmation await data-backed screens.
+G-PERF-03 scroll frames and G-PERF-06 scrolling PSS await data-backed Activity.
+G-PERF-05 backup and restore await the recovery flow.
+Release permissions in pf-plat06-previous-release.apk:
+  android.permission.USE_BIOMETRIC
+  android.permission.USE_FINGERPRINT
+  android.permission.VIBRATE
+  app.personal.finance.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION
+PASS: no INTERNET; permissions match the allowlist.
+G-PERF-06 release APK (x86_64): 41445560 bytes (target <= 35000000)
+
+Run	Marker	Value
+1	storage_ready_ms	451.086
+1	activity_page_ms	6.244
+1	report_ms	19.169
+1	search_ms	228.595
+1	save_ms	95.356
+1	activity_page_ms	9.846
+1	report_ms	23.686
+1	search_ms	150.566
+1	save_ms	72.699
+1	activity_page_ms	6.49
+1	report_ms	16.833
+1	search_ms	107.925
+1	save_ms	51.572
+2	storage_ready_ms	449.027
+2	activity_page_ms	9.349
+2	report_ms	19.664
+2	search_ms	201.187
+2	save_ms	95.198
+2	activity_page_ms	5.871
+2	report_ms	28.465
+2	search_ms	148.597
+2	save_ms	93.592
+2	activity_page_ms	5.801
+2	report_ms	19.261
+2	search_ms	118.417
+2	save_ms	76.559
+3	storage_ready_ms	421.503
+3	activity_page_ms	12.176
+3	report_ms	23.051
+3	search_ms	163.969
+3	save_ms	112.24
+3	activity_page_ms	5.53
+3	report_ms	38.988
+3	search_ms	147.924
+3	save_ms	86.092
+3	activity_page_ms	5.283
+3	report_ms	26.986
+3	search_ms	134.755
+3	save_ms	84.141
+4	storage_ready_ms	323.151
+4	activity_page_ms	7.785
+4	report_ms	39.349
+4	search_ms	238.843
+4	save_ms	146.901
+4	activity_page_ms	12.542
+4	report_ms	22.952
+4	search_ms	137.503
+4	save_ms	79.949
+4	activity_page_ms	6.665
+4	report_ms	21.691
+4	search_ms	128.43
+4	save_ms	95.674
+5	storage_ready_ms	298.836
+5	activity_page_ms	5.755
+5	report_ms	30.085
+5	search_ms	230.473
+5	save_ms	114.64
+5	activity_page_ms	5.266
+5	report_ms	26.718
+5	search_ms	147.532
+5	save_ms	81.788
+5	activity_page_ms	9.535
+5	report_ms	24.54
+5	search_ms	117.249
+5	save_ms	70.539
+6	storage_ready_ms	289.054
+6	activity_page_ms	4.958
+6	report_ms	29.939
+6	search_ms	246.827
+6	save_ms	118.145
+6	activity_page_ms	10.014
+6	report_ms	25.233
+6	search_ms	148.369
+6	save_ms	99.364
+6	activity_page_ms	9.546
+6	report_ms	30.659
+6	search_ms	127.3
+6	save_ms	55.114
+7	storage_ready_ms	316.533
+7	activity_page_ms	5.179
+7	report_ms	19.382
+7	search_ms	195.128
+7	save_ms	102.709
+7	activity_page_ms	11.453
+7	report_ms	26.899
+7	search_ms	133.928
+7	save_ms	69.329
+7	activity_page_ms	4.991
+7	report_ms	20.132
+7	search_ms	106.416
+7	save_ms	71.741
+8	storage_ready_ms	270.126
+8	activity_page_ms	10.955
+8	report_ms	25.231
+8	search_ms	189.141
+8	save_ms	120.244
+8	activity_page_ms	5.433
+8	report_ms	41.734
+8	search_ms	263.725
+8	save_ms	66.877
+8	activity_page_ms	5.559
+8	report_ms	17.818
+8	search_ms	112.37
+8	save_ms	69.24
+9	storage_ready_ms	294.694
+9	activity_page_ms	4.489
+9	report_ms	22.053
+9	search_ms	223.746
+9	save_ms	98.71
+9	activity_page_ms	4.975
+9	report_ms	21.266
+9	search_ms	125.028
+9	save_ms	71.982
+9	activity_page_ms	5.878
+9	report_ms	27.273
+9	search_ms	141.503
+9	save_ms	83.692
+10	storage_ready_ms	304.722
+10	activity_page_ms	13.785
+10	report_ms	24.116
+10	search_ms	222.054
+10	save_ms	90.98
+10	activity_page_ms	5.884
+10	report_ms	29.135
+10	search_ms	144.176
+10	save_ms	90.369
+10	activity_page_ms	6.47
+10	report_ms	19.007
+10	search_ms	120.837
+10	save_ms	61.118

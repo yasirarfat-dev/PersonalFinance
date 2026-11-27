@@ -1,0 +1,12 @@
+{
+  "currency": "BDT",
+  "today": "2026-11-18",
+  "nextIncome": "2026-12-01",
+  "horizonDays": 13,
+  "spendable": [320000, 4150000, 230000],
+  "scheduledOutflows": [1800000, 120000, 500000],
+  "protectedEarmarks": [500000],
+  "safetyBuffer": 0,
+  "safe": 1780000,
+  "wholeUnitsPerDay": 1369
+}

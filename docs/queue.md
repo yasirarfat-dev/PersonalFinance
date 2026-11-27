@@ -39,3 +39,4 @@
 | RQ-017 | 2026-11-27 | Save standing rules in `docs/memory` for a smooth, tasteful iOS-inspired UI, Twitter-style light and dark, and a useful, convenient, robust enterprise-quality experience | done | [UI and app experience rules](memory/ui-and-experience.md) |
 | RQ-018 | 2026-11-27 | Use the emulator for this continuation | done | [API 37 release smoke](evidence/F-PLAT-01/2026-11-27/) |
 | RQ-019 | 2026-11-27 | Commit the work, create a public GitHub repo named PersonalFinance and push to it | decided → D-034 | [Public repository](https://github.com/yasirarfat-dev/PersonalFinance) |
+| RQ-020 | 2026-11-27 | Install the latest app on the connected phone at the end | done | [Standard arm64 release installed and launched](evidence/F-PLAT-06/2026-11-27/phone-release.txt) |
