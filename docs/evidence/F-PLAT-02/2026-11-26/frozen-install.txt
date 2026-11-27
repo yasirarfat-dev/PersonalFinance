@@ -1,0 +1,11 @@
+Scope: all 12 workspace projects
+Lockfile is up to date, resolution step is skipped
+Packages: +1155
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+Progress: resolved 0, reused 1, downloaded 0, added 0
+Progress: resolved 0, reused 1059, downloaded 0, added 33
+Progress: resolved 0, reused 1059, downloaded 1, added 350
+Progress: resolved 0, reused 1059, downloaded 1, added 867
+Progress: resolved 0, reused 1059, downloaded 1, added 1155, done
+
+Done in 3.8s using pnpm v10.33.2

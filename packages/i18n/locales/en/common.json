@@ -1,0 +1,14 @@
+{
+  "app": {
+    "name": "PersonalFinance",
+    "privacyPromise": "No account. No internet permission. Your records stay on this phone."
+  },
+  "action": {
+    "close": "Close",
+    "tryAgain": "Try again",
+    "comingSoon": "Coming soon"
+  },
+  "state": {
+    "notAvailableYet": "Not available yet"
+  }
+}

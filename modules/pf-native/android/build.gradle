@@ -1,0 +1,25 @@
+plugins {
+  id 'com.android.library'
+  id 'expo-module-gradle-plugin'
+}
+
+group = 'app.personal.finance'
+version = '0.1.0'
+
+expoModule {
+  v2 true
+}
+
+android {
+  namespace "app.personal.finance.pfnative"
+  defaultConfig {
+    versionCode 1
+    versionName '0.1.0'
+  }
+}
+
+dependencies {
+  // F-PLAT-09 adds: androidx.work:work-runtime-ktx (WorkManager, R-06), androidx.documentfile (SAF, R-03),
+  // androidx.biometric (API 28-29 credential path, R-08). Pin exact versions and record them in docs/tech-stack.md.
+  testImplementation 'junit:junit:4.13.2'
+}

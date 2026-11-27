@@ -1,0 +1,17 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "rootDir": ".",
+    "outDir": "build/tsc",
+    "types": []
+  },
+  "include": ["src"],
+  "references": [
+    {
+      "path": "../ledger"
+    },
+    {
+      "path": "../money"
+    }
+  ]
+}

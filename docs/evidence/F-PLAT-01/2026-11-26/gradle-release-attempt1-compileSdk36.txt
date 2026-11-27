@@ -1,0 +1,21 @@
+Attempt 1 (compileSdk 36): ./gradlew assembleRelease -PreactNativeArchitectures=arm64-v8a,x86_64
+           :expo is currently compiled against android-36.
+       1.  Dependency 'expo.modules.asset:expo.modules.asset:58.0.21' requires libraries and applications that
+       2.  Dependency 'host.exp.exponent:expo.modules.crypto:58.0.8' requires libraries and applications that
+       3.  Dependency 'host.exp.exponent:expo.modules.filesystem:58.0.14' requires libraries and applications that
+       4.  Dependency 'host.exp.exponent:expo.modules.font:58.0.12' requires libraries and applications that
+       5.  Dependency 'host.exp.exponent:expo.modules.haptics:58.0.8' requires libraries and applications that
+       6.  Dependency 'host.exp.exponent:expo.modules.keepawake:58.0.4' requires libraries and applications that
+       7.  Dependency 'host.exp.exponent:expo.modules.linking:58.0.17' requires libraries and applications that
+       8.  Dependency 'host.exp.exponent:expo.modules.localauthentication:58.0.3' requires libraries and applications that
+       9.  Dependency 'host.exp.exponent:expo.modules.localization:58.0.5' requires libraries and applications that
+      10.  Dependency 'host.exp.exponent:expo.modules.print:58.0.9' requires libraries and applications that
+      11.  Dependency 'expo.modules.router:expo.modules.router:58.0.32' requires libraries and applications that
+      12.  Dependency 'host.exp.exponent:expo.modules.sharing:58.0.23' requires libraries and applications that
+      13.  Dependency 'host.exp.exponent:expo.modules.splashscreen:58.0.14' requires libraries and applications that
+      14.  Dependency 'host.exp.exponent:expo.modules.statusbar:58.0.5' requires libraries and applications that
+      15.  Dependency 'host.exp.exponent:expo.modules.systemui:58.0.7' requires libraries and applications that
+   > 15 issues were found when checking AAR metadata:
+* What went wrong:
+BUILD FAILED in 17m 24s
+Execution failed for task ':expo:checkReleaseAarMetadata'.

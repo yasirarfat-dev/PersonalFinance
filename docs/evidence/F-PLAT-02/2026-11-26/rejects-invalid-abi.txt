@@ -1,0 +1,3 @@
+Expected only arm64-v8a native libraries in apps/mobile/android/app/build/outputs/apk/release/app-arm64-v8a-release.apk, found
+
+Exit status: 1 (expected nonzero)

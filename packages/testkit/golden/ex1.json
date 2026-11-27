@@ -1,0 +1,9 @@
+{
+  "currency": "BDT",
+  "cashOut": 100000,
+  "fee": 1850,
+  "walletBalance": -101850,
+  "cashBalance": 100000,
+  "spending": 1850,
+  "netWorthChange": -1850
+}

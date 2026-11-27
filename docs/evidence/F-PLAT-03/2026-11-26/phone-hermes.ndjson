@@ -1,0 +1,46 @@
+{"label":"Hermes","matches":true,"actual":true,"expected":true}
+{"label":"en digits","matches":true,"actual":"0123456789","expected":"0123456789"}
+{"label":"en decimal separator","matches":true,"actual":".","expected":"."}
+{"label":"en localized parsing","matches":true,"actual":-123456789,"expected":-123456789}
+{"label":"en display 2 dp","matches":true,"actual":"-$1,234,567.89","expected":"-$1,234,567.89"}
+{"label":"en display 0 dp","matches":true,"actual":"JPY 1,234,567","expected":"JPY 1,234,567"}
+{"label":"en display 3 dp","matches":true,"actual":"KWD 1,234,567.891","expected":"KWD 1,234,567.891"}
+{"label":"bn-BD digits","matches":true,"actual":"০১২৩৪৫৬৭৮৯","expected":"০১২৩৪৫৬৭৮৯"}
+{"label":"bn-BD decimal separator","matches":true,"actual":".","expected":"."}
+{"label":"bn-BD localized parsing","matches":true,"actual":-123456789,"expected":-123456789}
+{"label":"bn-BD display 2 dp","matches":true,"actual":"-১২,৩৪,৫৬৭.৮৯৳","expected":"-১২,৩৪,৫৬৭.৮৯৳"}
+{"label":"bn-BD display 0 dp","matches":true,"actual":"১২,৩৪,৫৬৭ JPY","expected":"১২,৩৪,৫৬৭ JPY"}
+{"label":"bn-BD display 3 dp","matches":true,"actual":"১২,৩৪,৫৬৭.৮৯১ KWD","expected":"১২,৩৪,৫৬৭.৮৯১ KWD"}
+{"label":"hi-IN digits","matches":true,"actual":"०१२३४५६७८९","expected":"०१२३४५६७८९"}
+{"label":"hi-IN decimal separator","matches":true,"actual":".","expected":"."}
+{"label":"hi-IN localized parsing","matches":true,"actual":-123456789,"expected":-123456789}
+{"label":"hi-IN display 2 dp","matches":true,"actual":"-₹१२,३४,५६७.८९","expected":"-₹१२,३४,५६७.८९"}
+{"label":"hi-IN display 0 dp","matches":true,"actual":"JPY १२,३४,५६७","expected":"JPY १२,३४,५६७"}
+{"label":"hi-IN display 3 dp","matches":true,"actual":"KWD १२,३४,५६७.८९१","expected":"KWD १२,३४,५६७.८९१"}
+{"label":"es digits","matches":true,"actual":"0123456789","expected":"0123456789"}
+{"label":"es decimal separator","matches":true,"actual":",","expected":","}
+{"label":"es localized parsing","matches":true,"actual":-123456789,"expected":-123456789}
+{"label":"es display 2 dp","matches":true,"actual":"-1.234.567,89 €","expected":"-1.234.567,89 €"}
+{"label":"es display 0 dp","matches":true,"actual":"1.234.567 JPY","expected":"1.234.567 JPY"}
+{"label":"es display 3 dp","matches":true,"actual":"1.234.567,891 KWD","expected":"1.234.567,891 KWD"}
+{"label":"fr digits","matches":true,"actual":"0123456789","expected":"0123456789"}
+{"label":"fr decimal separator","matches":true,"actual":",","expected":","}
+{"label":"fr localized parsing","matches":true,"actual":-123456789,"expected":-123456789}
+{"label":"fr display 2 dp","matches":true,"actual":"-1 234 567,89 €","expected":"-1 234 567,89 €"}
+{"label":"fr display 0 dp","matches":true,"actual":"1 234 567 JPY","expected":"1 234 567 JPY"}
+{"label":"fr display 3 dp","matches":true,"actual":"1 234 567,891 KWD","expected":"1 234 567,891 KWD"}
+{"label":"de digits","matches":true,"actual":"0123456789","expected":"0123456789"}
+{"label":"de decimal separator","matches":true,"actual":",","expected":","}
+{"label":"de localized parsing","matches":true,"actual":-123456789,"expected":-123456789}
+{"label":"de display 2 dp","matches":true,"actual":"-1.234.567,89 €","expected":"-1.234.567,89 €"}
+{"label":"de display 0 dp","matches":true,"actual":"1.234.567 JPY","expected":"1.234.567 JPY"}
+{"label":"de display 3 dp","matches":true,"actual":"1.234.567,891 KWD","expected":"1.234.567,891 KWD"}
+{"label":"pt digits","matches":true,"actual":"0123456789","expected":"0123456789"}
+{"label":"pt decimal separator","matches":true,"actual":",","expected":","}
+{"label":"pt localized parsing","matches":true,"actual":-123456789,"expected":-123456789}
+{"label":"pt display 2 dp","matches":true,"actual":"-R$ 1.234.567,89","expected":"-R$ 1.234.567,89"}
+{"label":"pt display 0 dp","matches":true,"actual":"JPY 1.234.567","expected":"JPY 1.234.567"}
+{"label":"pt display 3 dp","matches":true,"actual":"KWD 1.234.567,891","expected":"KWD 1.234.567,891"}
+{"label":"safe integer display","matches":true,"actual":"JPY 9,007,199,254,740,991","expected":"JPY 9,007,199,254,740,991"}
+{"label":"negative subunit","matches":true,"actual":"-USD 0.01","expected":"-USD 0.01"}
+{"label":"exact conversion, half-even tie","matches":true,"actual":528,"expected":528}

@@ -1,0 +1,26 @@
+{
+  "header": {
+    "title": "More"
+  },
+  "section": {
+    "money": "Your money",
+    "data": "Your data",
+    "privacy": "Privacy and security",
+    "preferences": "Preferences",
+    "about": "About",
+    "developer": "Developer"
+  },
+  "row": {
+    "accounts": "Accounts and categories",
+    "reports": "Reports",
+    "importExport": "Import and export",
+    "backup": "Backup and recovery",
+    "appLock": "App lock",
+    "privacy": "Privacy statement",
+    "language": "Language and region",
+    "appearance": "Appearance",
+    "diagnostics": "Diagnostics",
+    "about": "About PersonalFinance",
+    "designSystem": "Design system"
+  }
+}

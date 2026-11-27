@@ -1,0 +1,15 @@
+{
+  "name": "@pf/ledger",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Pure double-entry domain: books, accounts, entries, postings, invariants I1-I8, builders, calculators.",
+  "license": "GPL-3.0-or-later",
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "@pf/money": "workspace:*"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "files": [],
+  "references": [
+    { "path": "packages/money" },
+    { "path": "packages/ledger" },
+    { "path": "packages/core" },
+    { "path": "packages/db" },
+    { "path": "packages/backup" },
+    { "path": "packages/i18n" },
+    { "path": "packages/testkit" },
+    { "path": "packages/ui" },
+    { "path": "modules/pf-native" },
+    { "path": "tools/recovery-cli" },
+    { "path": "apps/mobile" }
+  ]
+}

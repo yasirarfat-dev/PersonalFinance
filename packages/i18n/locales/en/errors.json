@@ -1,0 +1,27 @@
+{
+  "boundary": {
+    "title": "Something went wrong",
+    "body": "Your data is safe. Nothing was changed by this error. You can try again, and your unsaved input is kept."
+  },
+  "ENTRY_TOO_FEW_POSTINGS": "Add both sides of the transaction before saving.",
+  "POSTING_ZERO_AMOUNT": "Enter a nonzero amount for each line.",
+  "ENTRY_UNBALANCED": "Check the amounts on each side of the transaction and try again.",
+  "POSTING_CURRENCY_MISMATCH": "Check the currency and amount for each account.",
+  "POSTING_ACCOUNT_MISSING": "Choose an account that exists in this book.",
+  "POSTING_FOREIGN_BOOK": "Choose accounts from the same book.",
+  "AMOUNT_OUT_OF_RANGE": "This amount is outside the supported range. Review the amounts involved.",
+  "REFUND_ORIGINAL_REQUIRED": "Choose the original transaction for this refund.",
+  "REFUND_CATEGORY_MISMATCH": "Choose an expense category from the original transaction.",
+  "REFUND_EXCEEDS_ORIGINAL": "The refunds exceed the original amount for a category. Check the amounts before confirming.",
+  "RECONCILED_POSTING_LOCKED": "This change affects a reconciled line. Review the change before confirming.",
+  "INVALID_ENTRY_EDIT": "Reopen the transaction before editing it.",
+  "INVALID_AMOUNT": "Enter a positive amount.",
+  "INVALID_ENTRY_ACCOUNTS": "Check the accounts and categories for this transaction.",
+  "INVALID_BOOK_LINK": "Check the accounts in both books and try again.",
+  "INVALID_REPORT_PERIOD": "Choose an end date on or after the start date.",
+  "notFound": {
+    "title": "This screen doesn't exist",
+    "action": "Go to Home",
+    "body": "The link may be out of date. Your records are untouched."
+  }
+}

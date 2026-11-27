@@ -1,0 +1,16 @@
+
+apps/mobile/src/features/home/zz-lint-violation.tsx
+  4:19  error  No Math.round on money. Use @pf/money half-even rounding (R1)                                          no-restricted-syntax
+  6:20  error  Use logical properties (marginStart/End, paddingStart/End, borderStart…/End…) so RTL mirrors           no-restricted-syntax
+  6:52  error  Raw colour. Use a @pf/ui colour token                                                                  no-restricted-syntax
+  7:7   error  Pressables need accessibilityRole (and a translated accessibilityLabel when there is no visible text)  no-restricted-syntax
+  8:34  error  Labels must come from i18n: t("namespace:key")                                                         no-restricted-syntax
+  8:42  error  User-visible text must come from i18n: t("namespace:key")                                              no-restricted-syntax
+  8:49  error  No toFixed on money. Format with @pf/money / <Amount>                                                  no-restricted-syntax
+
+packages/ledger/src/zz-lint-violation.ts
+  1:36  error  No Date in the domain. Use LocalDate / epoch ms via the Clock port  no-restricted-syntax
+
+✖ 8 problems (8 errors, 0 warnings)
+
+exit=1

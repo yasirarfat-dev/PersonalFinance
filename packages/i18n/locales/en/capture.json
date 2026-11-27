@@ -1,0 +1,7 @@
+{
+  "add": {
+    "title": "New transaction",
+    "placeholderTitle": "Quick capture is on its way",
+    "placeholderBody": "This is where you will record expenses, income and transfers in a few taps, with an amount keypad built for your currency."
+  }
+}

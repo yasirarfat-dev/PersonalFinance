@@ -1,0 +1,76 @@
+
+> personal-finance@0.0.0 check /tmp/personalfinance-ci.VTNW0t
+> pnpm run typecheck && pnpm run lint && pnpm run format:check && pnpm run depcruise && pnpm run test && pnpm run i18n:check && pnpm run license:check
+
+
+> personal-finance@0.0.0 typecheck /tmp/personalfinance-ci.VTNW0t
+> tsc -b tsconfig.json
+
+
+> personal-finance@0.0.0 lint /tmp/personalfinance-ci.VTNW0t
+> eslint . --max-warnings 0 --cache --cache-location .eslintcache
+
+
+> personal-finance@0.0.0 format:check /tmp/personalfinance-ci.VTNW0t
+> prettier --check .
+
+Checking formatting...
+All matched files use Prettier code style!
+
+> personal-finance@0.0.0 depcruise /tmp/personalfinance-ci.VTNW0t
+> depcruise apps packages modules tools --config .dependency-cruiser.cjs
+
+
+✔ no dependency violations found (138 modules, 224 dependencies cruised)
+
+
+> personal-finance@0.0.0 test /tmp/personalfinance-ci.VTNW0t
+> pnpm run test:unit && pnpm run test:rn
+
+
+> personal-finance@0.0.0 test:unit /tmp/personalfinance-ci.VTNW0t
+> vitest run
+
+
+ RUN  v5.1.2 /tmp/personalfinance-ci.VTNW0t
+
+
+ Test Files  9 passed (9)
+      Tests  15 passed (15)
+   Start at  21:50:57
+   Duration  783ms (transform 76%, import 17%, tests 4%, worker 3%)
+
+
+> personal-finance@0.0.0 test:rn /tmp/personalfinance-ci.VTNW0t
+> pnpm --filter @pf/ui --filter mobile run test
+
+Scope: 2 of 12 workspace projects
+packages/ui test$ jest
+packages/ui test: Test Suites: 2 passed, 2 total
+packages/ui test: Tests:       93 passed, 93 total
+packages/ui test: Snapshots:   0 total
+packages/ui test: Time:        29.788 s
+packages/ui test: Ran all test suites.
+packages/ui test: Done
+apps/mobile test$ jest
+apps/mobile test: Test Suites: 2 passed, 2 total
+apps/mobile test: Tests:       3 passed, 3 total
+apps/mobile test: Snapshots:   0 total
+apps/mobile test: Time:        23.302 s
+apps/mobile test: Ran all test suites.
+apps/mobile test: Done
+
+> personal-finance@0.0.0 i18n:check /tmp/personalfinance-ci.VTNW0t
+> node tools/scripts/i18n-check.mjs
+
+i18n check passed: 1 locale(s) [en], 8 namespaces, 71 keys.
+
+> personal-finance@0.0.0 license:check /tmp/personalfinance-ci.VTNW0t
+> node tools/scripts/license-check.mjs
+
+PASS: 1060 dependency licences are allow-listed.
+
+> personal-finance@0.0.0 docs:check /tmp/personalfinance-ci.VTNW0t
+> node tools/scripts/docs-check.mjs
+
+docs check passed: 20 files, 197 IDs referenced, all defined; no unevidenced "verified".

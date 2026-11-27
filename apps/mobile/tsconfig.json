@@ -1,0 +1,35 @@
+{
+  "extends": ["expo/tsconfig.base", "../../tsconfig.base.json"],
+  "compilerOptions": {
+    "rootDir": ".",
+    "outDir": "build/tsc",
+    "noEmit": false,
+    "allowJs": false,
+    "jsx": "react-jsx",
+    "module": "ESNext",
+    "lib": ["ES2023"],
+    "customConditions": ["react-native"],
+    "types": ["jest"]
+  },
+  "include": ["app", "src", "app.config.ts", "package.json", ".expo/types/**/*.ts", "expo-env.d.ts"],
+  "references": [
+    {
+      "path": "../../packages/core"
+    },
+    {
+      "path": "../../packages/i18n"
+    },
+    {
+      "path": "../../packages/ledger"
+    },
+    {
+      "path": "../../packages/money"
+    },
+    {
+      "path": "../../packages/ui"
+    },
+    {
+      "path": "../../modules/pf-native"
+    }
+  ]
+}

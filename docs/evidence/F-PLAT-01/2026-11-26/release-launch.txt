@@ -1,0 +1,38 @@
+Device: emulator-5554 (Windows AVD Medium_Phone_API_37.0), sdk_gphone64_x86_64, Android API 37, x86_64. Emulator PIN cleared at the owner's request.
+$ adb install -r app-release.apk
+Success
+$ adb shell am start -W -n app.personal.finance/.MainActivity
+Starting: Intent { cmp=app.personal.finance/.MainActivity }
+Status: ok
+LaunchState: UNKNOWN (0)
+Activity: app.personal.finance/.MainActivity
+WaitTime: 3458
+Complete
+
+--- logcat: ReactNativeJS / crashes ---
+11-26 16:47:09.310  4302  4360 I ReactNativeJS: Running "main"
+(end of filtered logcat)
+pid:
+
+=== Relaunch (first launch went to background via unlock key events, then its task was removed; logcat: onUserLeaveHint, 'Killing … remove task', no exception) ===
+$ adb shell am start -W -n app.personal.finance/.MainActivity
+Starting: Intent { cmp=app.personal.finance/.MainActivity }
+Warning: Activity not started, intent has been delivered to currently running top-most instance.
+Status: ok
+LaunchState: UNKNOWN (0)
+Activity: app.personal.finance/.MainActivity
+TotalTime: 0
+WaitTime: 19
+Complete
+--- logcat: ReactNativeJS / errors / crashes ---
+(end)
+pid: 4766
+--- after tapping Activity, More, + ---
+(end) pid: 4766
+
+=== FINAL release launch ===
+Status: ok
+--- logcat after Home → Activity → Plan → More → + ---
+11-26 17:23:58.194  6968  7007 I ReactNativeJS: Running "main"
+11-26 17:23:58.254  6968  7007 I ReactNativeJS: Running "main"
+(end) pid: 6968

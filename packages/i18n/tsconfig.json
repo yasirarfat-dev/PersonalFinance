@@ -1,0 +1,14 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "rootDir": ".",
+    "outDir": "build/tsc",
+    "types": []
+  },
+  "include": ["src", "locales/**/*.json"],
+  "references": [
+    {
+      "path": "../money"
+    }
+  ]
+}

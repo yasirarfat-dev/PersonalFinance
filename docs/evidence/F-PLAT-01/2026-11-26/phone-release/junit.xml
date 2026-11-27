@@ -1,0 +1,6 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<testsuites>
+  <testsuite name="Test Suite" device="Samsung Galaxy A07 (SM-A075F), Android 17 (API 37)" tests="1" failures="0" time="29.28" timestamp="2026-11-26T22:40:34">
+    <testcase id="smoke-tab-shell" name="smoke-tab-shell" classname="smoke-tab-shell" file="apps/mobile/e2e/flows/smoke-tab-shell.yaml" time="29.242" timestamp="2026-11-26T22:40:34" status="SUCCESS"/>
+  </testsuite>
+</testsuites>

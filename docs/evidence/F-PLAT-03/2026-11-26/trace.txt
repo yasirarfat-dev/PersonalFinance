@@ -1,0 +1,16 @@
+
+> personal-finance@0.0.0 trace /home/biobot/projects/reactnative/PersonalFinance
+> node tools/scripts/trace.mjs F-PLAT-03
+
+packages/money/src/currency.test.ts:6  it('F-PLAT-03.AC1 exposes every code in the pinned ISO list, including undefined minor units', () => {
+packages/money/src/currency.test.ts:19  it('F-PLAT-03.AC1 validates custom codes and precision from 0 through 8', () => {
+packages/money/src/money.test.ts:10  it('F-PLAT-03.AC3 parses signed minor units at the currency precision', () => {
+packages/money/src/money.test.ts:18  it('F-PLAT-03.AC3 rejects excess precision, including trailing zeroes', () => {
+packages/money/src/money.test.ts:31  it('F-PLAT-03.AC3 enforces the signed safe-integer limits after scaling', () => {
+packages/money/src/number-format.test.ts:94  it.each(launchCases)('F-PLAT-03.AC5 groups and localizes 0-, 2- and 3-decimal amounts for $locale', (row) => {
+packages/money/src/rate.prop.test.ts:11  it('F-PLAT-03.AC4 round-trips within one minor unit when target precision retains it', () => {
+packages/money/src/rate.prop.test.ts:30  it('F-PLAT-03.AC4 sums rounded parts deterministically across posting orders', () => {
+packages/money/src/rate.test.ts:36  it('F-PLAT-03.AC2 reproduces every row of financial-rules Example 7', () => {
+packages/money/src/rate.test.ts:54  it('F-PLAT-03.AC2 reproduces Example 8 by summing already-rounded parts', () => {
+
+10 test(s) reference F-PLAT-03.

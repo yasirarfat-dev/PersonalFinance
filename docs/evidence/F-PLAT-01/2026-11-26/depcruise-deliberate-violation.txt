@@ -1,0 +1,15 @@
+
+> personal-finance@0.0.0 depcruise /home/biobot/projects/reactnative/PersonalFinance
+> depcruise apps packages modules tools --config .dependency-cruiser.cjs
+
+
+  error routes-are-thin: apps/mobile/app/zz-violation.tsx → apps/mobile/src/features/home/components/answer-card.tsx
+  error pure-domain-no-node-builtins: packages/core/src/zz-violation.ts → fs
+  error only-public-package-apis: packages/ledger/src/zz-violation.ts → packages/core/src/change-bus.ts
+  error ledger-imports-only-money: packages/ledger/src/zz-violation.ts → packages/core/src/change-bus.ts
+  error features-only-via-index: apps/mobile/src/features/home/zz-violation.ts → apps/mobile/src/features/activity/screens/activity-screen.tsx
+
+x 5 dependency violations (5 errors, 0 warnings). 128 modules, 210 dependencies cruised.
+
+ ELIFECYCLE  Command failed with exit code 5.
+exit=5

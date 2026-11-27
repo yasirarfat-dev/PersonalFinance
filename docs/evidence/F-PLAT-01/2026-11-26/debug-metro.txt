@@ -1,0 +1,35 @@
+Debug build → Metro (F-PLAT-01.AC4, second half). Device: emulator-5554, API 37, x86_64.
+$ ./gradlew assembleDebug -PreactNativeArchitectures=x86_64 → BUILD SUCCESSFUL in 2m 38s
+$ adb reverse tcp:8081 tcp:8081; pnpm exec expo start --port 8081  → packager-status:running
+$ adb install -r app-debug.apk
+Success
+$ aapt2 dump permissions app-debug.apk | grep INTERNET  (debug keeps it for Metro)
+uses-permission: name='android.permission.INTERNET'
+$ adb shell am start -W -n app.personal.finance.debug/app.personal.finance.MainActivity
+Starting: Intent { cmp=app.personal.finance.debug/app.personal.finance.MainActivity }
+Status: ok
+Activity: com.google.android.permissioncontroller/com.android.permissioncontroller.permission.ui.GrantPermissionsActivity
+--- Metro log ---
+--- device logcat ---
+11-26 17:06:33.951  6014  6081 W unknown:ReconnectingWebSocket: Couldn't connect to "ws://10.0.2.2:8081/message?device=sdk_gphone64_x86_64%20-%2017%20-%20API%2037&app=app.personal.finance.debug&clientid=BridgelessDevSupportManager", will silently retry
+11-26 17:08:51.987  6014  6081 W unknown:ReactNative: The packager does not seem to be running as we got an IOException requesting its status: failed to connect to /10.0.2.2 (port 8081) from /10.0.2.16 (port 46462) after 5000ms
+11-26 17:08:52.578  6014  6014 W unknown:BridgelessReact: The device must either be USB connected (with bundler set to "localhost:8081") or be on the same Wi-Fi network as your computer (with bundler set to your computer IP) to connect to Metro.
+11-26 17:08:52.578  6014  6014 W unknown:BridgelessReact:   adb reverse tcp:8081 tcp:8081")
+11-26 17:08:52.580  6014  6014 E unknown:ReactNative: The device must either be USB connected (with bundler set to "localhost:8081") or be on the same Wi-Fi network as your computer (with bundler set to your computer IP) to connect to Metro.
+11-26 17:08:52.580  6014  6014 E unknown:ReactNative:   adb reverse tcp:8081 tcp:8081
+11-26 17:08:52.732  6014  6014 W unknown:BridgelessReact: The device must either be USB connected (with bundler set to "localhost:8081") or be on the same Wi-Fi network as your computer (with bundler set to your computer IP) to connect to Metro.
+11-26 17:08:52.732  6014  6014 W unknown:BridgelessReact:   adb reverse tcp:8081 tcp:8081. Destroy reason: handleHostException(message = "Unable to load script.
+11-26 17:08:52.732  6014  6014 W unknown:BridgelessReact: The device must either be USB connected (with bundler set to "localhost:8081") or be on the same Wi-Fi network as your computer (with bundler set to your computer IP) to connect to Metro.
+11-26 17:08:52.732  6014  6014 W unknown:BridgelessReact:   adb reverse tcp:8081 tcp:8081")
+
+Emulator default host 10.0.2.2:8081 cannot reach Metro in WSL (mirrored networking); Windows 127.0.0.1:8081 can. Fix: adb reverse + debug_http_host=localhost:8081 (RN dev setting, written via run-as).
+$ adb shell am start -W -n app.personal.finance.debug/app.personal.finance.MainActivity
+Status: ok
+--- Metro log ---
+--- device logcat ---
+Debug run prompted for ACCESS_LOCAL_NETWORK (RN debug manifest, Android 17; PF-27) → Allow tapped.
+--- Metro log ---
+Android Bundled 21125ms node_modules/expo-router/entry.js (4156 modules)
+--- device logcat ---
+11-26 17:13:31.883  6326  6498 I ReactNativeJS: Running "main" with {"rootTag":1,"initialProps":{},"fabric":true}
+(end)

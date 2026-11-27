@@ -1,0 +1,7 @@
+# Permissions the RELEASE APK may declare (G-PRIV-01, F-PLAT-02.AC2). Adding a line needs a decision entry (docs/decisions.md).
+# INTERNET must never appear here (D-002).
+android.permission.USE_BIOMETRIC
+android.permission.USE_FINGERPRINT
+android.permission.VIBRATE
+# Defined by AndroidX Core for apps targeting API 33+ (signature protection level, self-defined, grants no capability; research.md PF-26).
+app.personal.finance.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION

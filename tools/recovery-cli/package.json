@@ -1,0 +1,22 @@
+{
+  "name": "@pf/recovery-cli",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Node CLI: backup file -> CSV/JSONL/SQLite without the app (F-IO-02).",
+  "license": "GPL-3.0-or-later",
+  "type": "module",
+  "sideEffects": false,
+  "bin": {
+    "pf-recover": "./bin/pf-recover.mjs"
+  },
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "@pf/backup": "workspace:*",
+    "@pf/core": "workspace:*",
+    "@pf/db": "workspace:*",
+    "@pf/ledger": "workspace:*",
+    "@pf/money": "workspace:*"
+  }
+}

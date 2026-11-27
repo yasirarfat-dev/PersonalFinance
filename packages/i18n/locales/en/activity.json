@@ -1,0 +1,10 @@
+{
+  "header": {
+    "title": "Activity"
+  },
+  "empty": {
+    "title": "No transactions yet",
+    "body": "Everything you record shows up here, grouped by day, with search and filters.",
+    "action": "Add a transaction"
+  }
+}

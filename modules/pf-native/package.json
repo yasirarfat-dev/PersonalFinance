@@ -1,0 +1,15 @@
+{
+  "name": "pf-native",
+  "version": "0.1.0",
+  "private": true,
+  "description": "In-repo Expo Module (Kotlin): WorkManager jobs, persisted SAF tree access, Keystore wrap/unwrap, PIN HMAC, privacy screen, widget and tile (F-PLAT-09).",
+  "license": "GPL-3.0-or-later",
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "peerDependencies": {
+    "expo": "58.0.26"
+  }
+}

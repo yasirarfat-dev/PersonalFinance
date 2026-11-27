@@ -1,0 +1,49 @@
+{
+  "name": "personal-finance",
+  "version": "0.0.0",
+  "private": true,
+  "description": "PersonalFinance: an offline-first, open-source personal finance app (monorepo root).",
+  "license": "GPL-3.0-or-later",
+  "packageManager": "pnpm@10.33.2",
+  "engines": {
+    "node": ">=26.0.0 <27",
+    "pnpm": ">=10.33.0"
+  },
+  "scripts": {
+    "typecheck": "tsc -b tsconfig.json",
+    "lint": "eslint . --max-warnings 0 --cache --cache-location .eslintcache",
+    "lint:fix": "eslint . --fix --cache --cache-location .eslintcache",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "depcruise": "depcruise apps packages modules tools --config .dependency-cruiser.cjs",
+    "test": "pnpm run test:unit && pnpm run test:rn",
+    "test:unit": "vitest run",
+    "test:rn": "pnpm --filter @pf/ui --filter mobile run test",
+    "test:watch": "vitest",
+    "i18n:check": "node tools/scripts/i18n-check.mjs",
+    "docs:check": "node tools/scripts/docs-check.mjs",
+    "trace": "node tools/scripts/trace.mjs",
+    "license:check": "node tools/scripts/license-check.mjs",
+    "check": "pnpm run typecheck && pnpm run lint && pnpm run format:check && pnpm run depcruise && pnpm run test && pnpm run i18n:check && pnpm run license:check",
+    "mobile": "pnpm --filter mobile",
+    "clean": "rm -rf .eslintcache coverage && pnpm -r exec rm -rf build coverage .expo"
+  },
+  "devDependencies": {
+    "@changesets/cli": "3.0.3",
+    "@eslint/js": "10.0.1",
+    "@formatjs/icu-messageformat-parser": "3.5.23",
+    "@types/node": "26.6.11",
+    "@vitest/coverage-v8": "5.1.2",
+    "dependency-cruiser": "18.9.0",
+    "eslint": "10.15.0",
+    "eslint-config-prettier": "10.1.8",
+    "eslint-plugin-react-hooks": "7.1.1",
+    "fast-check": "4.11.0",
+    "globals": "17.14.0",
+    "license-checker-rseidelsohn": "5.0.1",
+    "prettier": "3.10.1",
+    "typescript": "6.0.3",
+    "typescript-eslint": "8.74.0",
+    "vitest": "5.1.2"
+  }
+}

@@ -1,0 +1,120 @@
+import { convertMoney, formatMoney, isoCurrency, minorUnits, numberInputSymbols, parseMoney, parseRate } from '@pf/money';
+
+const launchCases = [
+  {
+    locale: 'en',
+    numberingSystem: 'latn',
+    code: 'USD',
+    digits: '0123456789',
+    decimal: '.',
+    input: '-1234567.89',
+    formatted: '-$1,234,567.89',
+    jpy: 'JPY\u00a01,234,567',
+    kwd: 'KWD\u00a01,234,567.891',
+  },
+  {
+    locale: 'bn-BD',
+    numberingSystem: 'beng',
+    code: 'BDT',
+    digits: '০১২৩৪৫৬৭৮৯',
+    decimal: '.',
+    input: '-১২৩৪৫৬৭.৮৯',
+    formatted: '-১২,৩৪,৫৬৭.৮৯৳',
+    jpy: '১২,৩৪,৫৬৭\u00a0JPY',
+    kwd: '১২,৩৪,৫৬৭.৮৯১\u00a0KWD',
+  },
+  {
+    locale: 'hi-IN',
+    numberingSystem: 'deva',
+    code: 'INR',
+    digits: '०१२३४५६७८९',
+    decimal: '.',
+    input: '-१२३४५६७.८९',
+    formatted: '-₹१२,३४,५६७.८९',
+    jpy: 'JPY\u00a0१२,३४,५६७',
+    kwd: 'KWD\u00a0१२,३४,५६७.८९१',
+  },
+  {
+    locale: 'es',
+    numberingSystem: 'latn',
+    code: 'EUR',
+    digits: '0123456789',
+    decimal: ',',
+    input: '-1234567,89',
+    formatted: '-1.234.567,89\u00a0€',
+    jpy: '1.234.567\u00a0JPY',
+    kwd: '1.234.567,891\u00a0KWD',
+  },
+  {
+    locale: 'fr',
+    numberingSystem: 'latn',
+    code: 'EUR',
+    digits: '0123456789',
+    decimal: ',',
+    input: '-1234567,89',
+    formatted: '-1\u202f234\u202f567,89\u00a0€',
+    jpy: '1\u202f234\u202f567\u00a0JPY',
+    kwd: '1\u202f234\u202f567,891\u00a0KWD',
+  },
+  {
+    locale: 'de',
+    numberingSystem: 'latn',
+    code: 'EUR',
+    digits: '0123456789',
+    decimal: ',',
+    input: '-1234567,89',
+    formatted: '-1.234.567,89\u00a0€',
+    jpy: '1.234.567\u00a0JPY',
+    kwd: '1.234.567,891\u00a0KWD',
+  },
+  {
+    locale: 'pt',
+    numberingSystem: 'latn',
+    code: 'BRL',
+    digits: '0123456789',
+    decimal: ',',
+    input: '-1234567,89',
+    formatted: '-R$\u00a01.234.567,89',
+    jpy: 'JPY\u00a01.234.567',
+    kwd: 'KWD\u00a01.234.567,891',
+  },
+] as const;
+
+const verify = (label: string, actual: unknown, expected: unknown) => {
+  const matches = actual === expected;
+  console.info('PF_MONEY_PROBE ' + JSON.stringify({ label, matches, actual, expected }));
+};
+
+verify('Hermes', 'HermesInternal' in globalThis, true);
+for (const { locale, numberingSystem, code, digits, decimal, input, formatted, jpy, kwd } of launchCases) {
+  try {
+    const options = { locale, numberingSystem };
+    const symbols = numberInputSymbols(options);
+    verify(locale + ' digits', symbols.digits.join(''), digits);
+    verify(locale + ' decimal separator', symbols.decimalSeparator, decimal);
+    const currency = isoCurrency(code)!;
+    const parsed = parseMoney(input, currency, symbols);
+    verify(locale + ' localized parsing', parsed.ok ? parsed.value.amount : parsed.error, -123456789);
+    verify(locale + ' display 2 dp', formatMoney({ amount: minorUnits(-123456789), currency }, options), formatted);
+    const codeOptions = { ...options, currencyDisplay: 'code' } as const;
+    verify(locale + ' display 0 dp', formatMoney({ amount: minorUnits(1234567), currency: isoCurrency('JPY')! }, codeOptions), jpy);
+    verify(locale + ' display 3 dp', formatMoney({ amount: minorUnits(1234567891), currency: isoCurrency('KWD')! }, codeOptions), kwd);
+  } catch (error) {
+    verify(locale + ' unexpected error', String(error), undefined);
+  }
+}
+
+try {
+  const usd = isoCurrency('USD')!;
+  const jpy = isoCurrency('JPY')!;
+  const options = { locale: 'en', currencyDisplay: 'code' } as const;
+  verify('safe integer display', formatMoney({ amount: minorUnits(9007199254740991), currency: jpy }, options), 'JPY\u00a09,007,199,254,740,991');
+  verify('negative subunit', formatMoney({ amount: minorUnits(-1), currency: usd }, options), '-USD\u00a00.01');
+  const rate = parseRate('151');
+  if (rate.ok) {
+    const converted = convertMoney({ amount: minorUnits(350), currency: usd }, jpy, rate.value);
+    verify('exact conversion, half-even tie', converted.ok ? converted.value.amount : converted.error, 528);
+  }
+} catch (error) {
+  verify('boundary unexpected error', String(error), undefined);
+}

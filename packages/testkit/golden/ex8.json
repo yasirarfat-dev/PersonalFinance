@@ -1,0 +1,9 @@
+{
+  "source": "BDT",
+  "target": "USD",
+  "rate": "0.00836",
+  "parts": ["100.00", "100.00", "100.00"],
+  "convertedParts": [84, 84, 84],
+  "total": 252,
+  "reconvertedTotal": 251
+}

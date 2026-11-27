@@ -1,0 +1,29 @@
+{
+  "header": {
+    "eyebrow": "Your money, at a glance",
+    "title": "Home"
+  },
+  "have": {
+    "title": "What you have",
+    "empty": "Your accounts and their balances appear here as soon as you record something."
+  },
+  "spent": {
+    "title": "Where it went this month",
+    "empty": "Spending by category appears after your first expense."
+  },
+  "owe": {
+    "title": "What you owe",
+    "empty": "Credit cards and loans you add are shown here, in plain words."
+  },
+  "backup": {
+    "title": "Protect your records",
+    "body": "Choose a folder for encrypted backups, such as Google Drive or an SD card. Only you hold the key.",
+    "action": "Set up backups",
+    "dotNotSetUp": "Backup status: not set up yet"
+  },
+  "firstEntry": {
+    "title": "Start with one expense",
+    "body": "Type an amount, pick a category, save. It takes about ten seconds.",
+    "action": "Record an expense"
+  }
+}

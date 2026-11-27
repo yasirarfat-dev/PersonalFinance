@@ -1,0 +1,13 @@
+{
+  "amounts": [
+    { "input": "1280", "source": "JPY", "stored": 1280 },
+    { "input": "12.345", "source": "KWD", "stored": 12345 },
+    { "input": "2.50", "source": "USD", "stored": 250 },
+    { "input": "3.50", "source": "USD", "stored": 350 }
+  ],
+  "conversions": [
+    { "amountIndex": 1, "target": "BDT", "rate": "389.2715", "stored": 480556 },
+    { "amountIndex": 2, "target": "JPY", "rate": "151", "stored": 378 },
+    { "amountIndex": 3, "target": "JPY", "rate": "151", "stored": 528 }
+  ]
+}

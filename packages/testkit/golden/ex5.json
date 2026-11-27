@@ -1,0 +1,15 @@
+{
+  "sent": 10000,
+  "fee": 200,
+  "received": 1195000,
+  "usdBankChange": -10200,
+  "usdTradingChange": 10000,
+  "bdtTradingChange": -1195000,
+  "feeRate": "119.5",
+  "convertedFee": 23900,
+  "usdRemaining": 50000,
+  "laterRate": "121.0",
+  "earlierValuation": 5975000,
+  "laterValuation": 6050000,
+  "revaluation": 75000
+}

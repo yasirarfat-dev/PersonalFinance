@@ -1,0 +1,12 @@
+{
+  "purchaseDate": "2026-05-10",
+  "repaymentDate": "2026-06-02",
+  "purchase": 500000,
+  "cardAfterPurchase": -500000,
+  "cardAfterRepayment": 0,
+  "bankAfterRepayment": -500000,
+  "maySpending": 500000,
+  "juneSpending": 0,
+  "netWorthAfterPurchase": -500000,
+  "netWorthAfterRepayment": -500000
+}

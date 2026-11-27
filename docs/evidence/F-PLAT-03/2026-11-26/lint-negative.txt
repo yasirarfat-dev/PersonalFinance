@@ -1,0 +1,7 @@
+
+/home/biobot/projects/reactnative/PersonalFinance/packages/money/src/temporary-money-lint-probe.ts
+  1:43  error  Money arithmetic must use bigint operands                      pf-money/exact
+  2:40  error  Money arithmetic must use bigint operands                      pf-money/exact
+  3:42  error  No Math.round on money. Use @pf/money half-even rounding (R1)  no-restricted-syntax
+
+✖ 3 problems (3 errors, 0 warnings)

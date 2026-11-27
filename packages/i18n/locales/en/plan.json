@@ -1,0 +1,23 @@
+{
+  "header": {
+    "eyebrow": "The month ahead",
+    "title": "Plan"
+  },
+  "intro": {
+    "title": "Plan the month, calmly",
+    "body": "Bills, budgets and goals will live here, so you can see what is already spoken for and what is safe to spend."
+  },
+  "section": {
+    "upcoming": "What Plan will answer"
+  },
+  "row": {
+    "bills": "Bills and income",
+    "billsHint": "What is due and when money arrives",
+    "budgets": "Budgets",
+    "budgetsHint": "How much is left in each category",
+    "goals": "Savings goals",
+    "goalsHint": "Money set aside for what matters",
+    "safeToSpend": "Safe to spend",
+    "safeToSpendHint": "An estimate until your next income"
+  }
+}

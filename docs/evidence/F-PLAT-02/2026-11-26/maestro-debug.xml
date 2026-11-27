@@ -1,0 +1,6 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<testsuites>
+  <testsuite name="Test Suite" device="emulator-5554" tests="1" failures="0" time="84.341" timestamp="2026-11-26T22:05:10">
+    <testcase id="smoke-tab-shell" name="smoke-tab-shell" classname="smoke-tab-shell" file="apps/mobile/e2e/flows/smoke-tab-shell.yaml" time="84.308" timestamp="2026-11-26T22:05:10" status="SUCCESS"/>
+  </testsuite>
+</testsuites>

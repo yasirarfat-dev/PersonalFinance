@@ -1,0 +1,53 @@
+$ tools/scripts/release-permissions.sh
+Release permissions in app-release.apk:
+  android.permission.USE_BIOMETRIC
+  android.permission.USE_FINGERPRINT
+  android.permission.VIBRATE
+  app.personal.finance.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION
+FAIL: permissions not in tools/scripts/permissions.allow (add only with a decision entry):
+  app.personal.finance.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION
+exit=1
+
+$ aapt2 dump permissions app-release.apk | grep -c INTERNET
+0
+
+$ aapt2 dump badging (package/sdk lines)
+package: name='app.personal.finance' versionCode='1' versionName='0.1.0' platformBuildVersionName='17' platformBuildVersionCode='37' compileSdkVersion='37' compileSdkVersionCodename='17'
+targetSdkVersion:'36'
+native-code: 'arm64-v8a' 'x86_64'
+
+sha256: 21f375221a7355fb7cdff7f821272e35563fb5cc9f9752a5df17fb442654135b  size: 72047382 bytes (arm64-v8a + x86_64, not committed)
+
+--- after baselining PF-26 in permissions.allow ---
+$ tools/scripts/release-permissions.sh
+Release permissions in app-release.apk:
+  android.permission.USE_BIOMETRIC
+  android.permission.USE_FINGERPRINT
+  android.permission.VIBRATE
+  app.personal.finance.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION
+PASS: no INTERNET; all permissions are allow-listed.
+exit=0
+=== Rebuild 2026-11-26 after D-031 (5-slot tab bar) ===
+Release permissions in app-release.apk:
+  android.permission.USE_BIOMETRIC
+  android.permission.USE_FINGERPRINT
+  android.permission.VIBRATE
+  app.personal.finance.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION
+PASS: no INTERNET; all permissions are allow-listed.
+exit=0
+INTERNET count: 0
+sha256: 3f79020097c7dd99c5ac4160082e2d497da4a53557878b56aea35701d1a8ec52  size: 72050618 bytes
+
+=== FINAL release build (clean prebuild, D-031 + D-032 UI) ===
+Release permissions in app-release.apk:
+  android.permission.USE_BIOMETRIC
+  android.permission.USE_FINGERPRINT
+  android.permission.VIBRATE
+  app.personal.finance.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION
+PASS: no INTERNET; all permissions are allow-listed.
+exit=0
+INTERNET count: 0
+package: name='app.personal.finance' versionCode='1' versionName='0.1.0' platformBuildVersionName='17' platformBuildVersionCode='37' compileSdkVersion='37' compileSdkVersionCodename='17'
+targetSdkVersion:'36'
+native-code: 'arm64-v8a' 'x86_64'
+sha256: bb10e37fb3d293c0c861b34daec28ec651bee16c35592e09b21a0f43608fca59  size: 72050182 bytes

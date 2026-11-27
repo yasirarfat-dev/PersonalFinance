@@ -1,0 +1,19 @@
+{
+  "name": "@pf/i18n",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Message catalogs (ICU), locale resolution, i18next instance factory, pseudo-locales.",
+  "license": "GPL-3.0-or-later",
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": "./src/index.ts",
+    "./locales/*": "./locales/*"
+  },
+  "dependencies": {
+    "@pf/money": "workspace:*",
+    "i18next": "27.2.9",
+    "i18next-icu": "2.7.1",
+    "intl-messageformat": "12.2.1"
+  }
+}

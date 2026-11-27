@@ -1,0 +1,10 @@
+{
+  "purchaseDate": "2026-03-05",
+  "refundDate": "2026-04-02",
+  "purchase": 120000,
+  "refund": 30000,
+  "marchSpending": 120000,
+  "aprilSpending": -30000,
+  "marchWithRefundAttribution": 90000,
+  "bankBalance": -90000
+}

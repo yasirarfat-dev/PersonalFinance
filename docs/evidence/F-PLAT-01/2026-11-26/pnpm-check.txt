@@ -1,0 +1,66 @@
+
+> personal-finance@0.0.0 check /home/biobot/projects/reactnative/PersonalFinance
+> pnpm run typecheck && pnpm run lint && pnpm run format:check && pnpm run depcruise && pnpm run test && pnpm run i18n:check
+
+
+> personal-finance@0.0.0 typecheck /home/biobot/projects/reactnative/PersonalFinance
+> tsc -b tsconfig.json
+
+
+> personal-finance@0.0.0 lint /home/biobot/projects/reactnative/PersonalFinance
+> eslint . --max-warnings 0 --cache --cache-location .eslintcache
+
+
+> personal-finance@0.0.0 format:check /home/biobot/projects/reactnative/PersonalFinance
+> prettier --check .
+
+Checking formatting...
+All matched files use Prettier code style!
+
+> personal-finance@0.0.0 depcruise /home/biobot/projects/reactnative/PersonalFinance
+> depcruise apps packages modules tools --config .dependency-cruiser.cjs
+
+
+✔ no dependency violations found (133 modules, 221 dependencies cruised)
+
+
+> personal-finance@0.0.0 test /home/biobot/projects/reactnative/PersonalFinance
+> pnpm run test:unit && pnpm run test:rn
+
+
+> personal-finance@0.0.0 test:unit /home/biobot/projects/reactnative/PersonalFinance
+> vitest run
+
+
+ RUN  v5.1.2 /home/biobot/projects/reactnative/PersonalFinance
+
+
+ Test Files  9 passed (9)
+      Tests  15 passed (15)
+   Start at  21:29:10
+   Duration  413ms (transform 39%, import 37%, tests 13%, worker 10%)
+
+
+> personal-finance@0.0.0 test:rn /home/biobot/projects/reactnative/PersonalFinance
+> pnpm --filter @pf/ui --filter mobile run test
+
+Scope: 2 of 12 workspace projects
+packages/ui test$ jest
+packages/ui test: Test Suites: 2 passed, 2 total
+packages/ui test: Tests:       93 passed, 93 total
+packages/ui test: Snapshots:   0 total
+packages/ui test: Time:        6.83 s
+packages/ui test: Ran all test suites.
+packages/ui test: Done
+apps/mobile test$ jest
+apps/mobile test: Test Suites: 2 passed, 2 total
+apps/mobile test: Tests:       3 passed, 3 total
+apps/mobile test: Snapshots:   0 total
+apps/mobile test: Time:        5.97 s, estimated 7 s
+apps/mobile test: Ran all test suites.
+apps/mobile test: Done
+
+> personal-finance@0.0.0 i18n:check /home/biobot/projects/reactnative/PersonalFinance
+> node tools/scripts/i18n-check.mjs
+
+i18n check passed: 1 locale(s) [en], 8 namespaces, 71 keys.

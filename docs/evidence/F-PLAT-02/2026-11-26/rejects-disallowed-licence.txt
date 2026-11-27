@@ -1,0 +1,9 @@
+
+> personal-finance@0.0.0 license:check /tmp/personalfinance-ci-negative.wlAfN8/source
+> node tools/scripts/license-check.mjs
+
+prettier@3.10.1: (MIT AND BUSL-1.1)
+FAIL: dependency licences differ from the allowlist in tools/scripts/license-check.mjs.
+ ELIFECYCLE  Command failed with exit code 1.
+
+Exit status: 1 (expected nonzero)

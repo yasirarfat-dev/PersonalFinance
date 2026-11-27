@@ -1,0 +1,12 @@
+
+> personal-finance@0.0.0 depcruise /tmp/personalfinance-ci-negative.wlAfN8/source
+> depcruise apps packages modules tools --config .dependency-cruiser.cjs
+
+
+  error pure-domain-no-node-builtins: packages/money/src/ci-fault-boundary.ts → path
+
+x 1 dependency violations (1 errors, 0 warnings). 139 modules, 225 dependencies cruised.
+
+ ELIFECYCLE  Command failed with exit code 1.
+
+Exit status: 1 (expected nonzero)

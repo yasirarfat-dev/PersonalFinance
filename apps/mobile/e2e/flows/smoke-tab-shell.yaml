@@ -1,0 +1,25 @@
+# F-PLAT-01.AC5 smoke: the app launches to the tab shell and every tab and the "+" entry point respond.
+# Run (release): maestro test -e APP_ID=app.personal.finance apps/mobile/e2e/flows/smoke-tab-shell.yaml
+# Run (debug):   maestro test -e APP_ID=app.personal.finance.debug apps/mobile/e2e/flows/smoke-tab-shell.yaml
+appId: ${APP_ID}
+---
+- launchApp
+- extendedWaitUntil:
+    visible: 'What you have'
+    timeout: 60000
+- assertVisible: 'Home'
+- takeScreenshot: 01-home
+- tapOn: 'Activity'
+- assertVisible: 'No transactions yet'
+- takeScreenshot: 02-activity
+- tapOn: 'Plan'
+- assertVisible: 'Plan the month, calmly'
+- takeScreenshot: 03-plan
+- tapOn: 'More'
+- assertVisible: 'Backup and recovery'
+- takeScreenshot: 04-more
+- tapOn: 'Add'
+- assertVisible: 'New transaction'
+- takeScreenshot: 05-capture
+- tapOn: 'Close'
+- assertVisible: 'Backup and recovery'

@@ -1,0 +1,13 @@
+{
+  "tabs": {
+    "home": "Home",
+    "activity": "Activity",
+    "add": "Add",
+    "plan": "Plan",
+    "more": "More"
+  },
+  "a11y": {
+    "addHint": "Opens a new transaction",
+    "tabHint": "Shows the {name} tab"
+  }
+}

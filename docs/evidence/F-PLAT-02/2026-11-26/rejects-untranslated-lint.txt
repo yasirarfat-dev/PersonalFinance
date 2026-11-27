@@ -1,0 +1,13 @@
+
+> personal-finance@0.0.0 lint /tmp/personalfinance-ci-negative.wlAfN8/source
+> eslint . --max-warnings 0 --cache --cache-location .eslintcache
+
+
+/tmp/personalfinance-ci-negative.wlAfN8/source/apps/mobile/src/features/shell/ci-fault-lint.tsx
+  2:12  error  User-visible text must come from i18n: t("namespace:key")  no-restricted-syntax
+
+✖ 1 problem (1 error, 0 warnings)
+
+ ELIFECYCLE  Command failed with exit code 1.
+
+Exit status: 1 (expected nonzero)
